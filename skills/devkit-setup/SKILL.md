@@ -1,24 +1,38 @@
 ---
 name: devkit-setup
-description: Sets up a repo for Devkit by choosing where work is tracked, local Markdown files or GitHub Issues, and writing .devkit/config.yml, which every other Devkit skill reads. Run once per repo before the other Devkit skills, or again to switch trackers.
+description: Installs Devkit in a repo. Chooses where work is tracked, local Markdown files or GitHub Issues, checks or sets up everything the other Devkit skills need (test command, default branch, merge method, instructions file, permissions), and writes .devkit/config.yml and .devkit/tracker.md. Run once per repo before the other Devkit skills, again to switch trackers, or again after a Devkit update.
 disable-model-invocation: true
 ---
 
 # Devkit setup
 
-Choose the tracker, check that it works, and write `.devkit/config.yml`. Write nothing until the user has confirmed the choice and every check for it has passed.
+An installer: once it finishes, no Devkit skill should stop on a missing prerequisite. Look, propose everything in one message, check, then write. Write nothing until the user has confirmed the proposal and every check has passed.
 
 ## 1. Look
 
-- `.devkit/config.yml`: if it exists, this is a re-run. Show its contents and ask whether to keep it or switch. Keeping it ends the skill. When switching, say that existing tickets stay where they are: setup does not move tickets between trackers.
-- `git remote -v`: note whether any remote points at github.com.
+Gather these without asking:
+
+- **Existing install.** If `.devkit/config.yml` exists, this is a re-run. Show its contents and ask whether to keep the tracker or switch. Either way, carry on through every step below: a re-run fills in whatever is missing or outdated. When switching, say that existing tickets stay where they are: setup does not move them between trackers.
+- **Remote.** `git remote -v`: does any remote point at github.com?
+- **Test command.** Find it in the project's own files: `package.json` scripts (use the package manager its lockfile names), `Makefile`, `pyproject.toml`, `Cargo.toml`, `go.mod` and the like. npm's placeholder `echo "Error: no test specified" && exit 1` counts as none. If there is none, stop and say so: build and review-fix work test-first and cannot run without one. The user can add a test runner, or give the command, and re-run.
+- **Default branch.** With a remote, `git symbolic-ref --short refs/remotes/origin/HEAD` (drop the `origin/`); otherwise `git branch --show-current`. For GitHub, step 3 reads it from GitHub instead.
+- **Instructions file.** Which of `CLAUDE.md` and `AGENTS.md` exist at the repo root.
 
 ## 2. Propose
 
-Recommend one tracker and let the user accept it in a word:
+Send one message the user can accept in a word, or correct line by line:
 
-- **GitHub Issues** when a remote points at github.com.
-- **Local files** otherwise: tickets are Markdown files in `.devkit/tickets/`.
+- **Tracker.** GitHub Issues when a remote points at github.com; otherwise local files under `.devkit/`.
+- **Test command**, as found.
+- **Default branch**, as found.
+- **Merge method** (GitHub only): the first of squash, merge and rebase that the repo allows, read in step 3.
+- **Instructions file**, which gets the Devkit block:
+  - `CLAUDE.md` exists: use it, unless all it holds is an `@AGENTS.md` import; then use `AGENTS.md`.
+  - Only `AGENTS.md` exists: propose creating `CLAUDE.md` containing just `@AGENTS.md`, because Claude Code loads only `CLAUDE.md`; the block goes in `AGENTS.md`. If the user declines, stop: Claude Code would never load the block or debrief's pointers.
+  - Neither exists: ask which to create; don't pick for them. Choosing `AGENTS.md` also creates `CLAUDE.md` containing just `@AGENTS.md`.
+- **Permission allowlist**, recommended: add these rules to `.claude/settings.json` so Devkit skills don't stop for prompts mid-run. List them in the message.
+  - Always: `Bash(git status:*)`, `Bash(git diff:*)`, `Bash(git log:*)`, `Bash(git switch:*)`, `Bash(git add:*)`, `Bash(git commit:*)`, and `Bash(<test command>:*)`.
+  - GitHub: also `Bash(git push:*)`, `Bash(gh issue:*)`, `Bash(gh pr:*)`, `Bash(gh api:*)`.
 
 Ask nothing else. Labels, folders and file formats are fixed.
 
@@ -28,23 +42,41 @@ Run each check in order. If one fails, stop, report the failure and how to fix i
 
 1. `gh --version` reports 2.94 or later. Devkit needs gh's native `--parent` and `--blocked-by` flags; older versions must upgrade gh.
 2. `gh auth status` succeeds.
-3. `gh repo view --json nameWithOwner,viewerPermission` resolves, and `viewerPermission` is `ADMIN`, `MAINTAIN` or `WRITE`. If the repo is a fork of someone else's, confirm with the user that issues belong in it and not upstream.
+3. `gh repo view --json nameWithOwner,viewerPermission,isFork,defaultBranchRef,squashMergeAllowed,mergeCommitAllowed,rebaseMergeAllowed` resolves, and `viewerPermission` is `ADMIN`, `MAINTAIN` or `WRITE`. If `isFork` is true, confirm with the user that issues belong in the fork and not upstream. Take the default branch from `defaultBranchRef.name` and the merge method from the allowed flags. If either differs from the proposal, say so.
 
 ## 4. Write
 
-Write `.devkit/config.yml` with exactly these fields:
+1. **`.devkit/config.yml`**, exactly these fields:
 
-```yaml
-tracker: github        # or: local
-github:
-  repo: owner/name     # the nameWithOwner from step 3; omit the github block for local
-```
+   ```yaml
+   tracker: github          # or: local
+   instructions: CLAUDE.md  # or AGENTS.md: the file holding the Devkit block
+   test: npm test
+   default_branch: main
+   github:                  # omit the github block for local
+     repo: owner/name       # nameWithOwner from step 3
+     merge_method: squash   # squash, merge or rebase
+   ```
 
-Then:
+2. **`.devkit/tracker.md`**, copied from [../tracker/templates/github.md](../tracker/templates/github.md) or [../tracker/templates/local.md](../tracker/templates/local.md). For GitHub, replace every `OWNER/NAME` with the repo. The first line holds the template's version.
+   - No copy yet, or the tracker was switched: write it.
+   - The copy's version is older than the template's: show the diff between the copy and the new template, and replace it only if the user agrees. The repo may have edited its copy.
+   - Same version: leave it alone.
 
-- **Local:** create `.devkit/tickets/.gitkeep`.
-- **GitHub:** create every label in the Labels table of [../tracker/github.md](../tracker/github.md) that the repo lacks. List existing labels with `gh label list --limit 200 --json name`, then run `gh label create <name> --description "<means>"` only for missing ones. Never edit or delete existing labels.
+3. **Labels** (GitHub only): create every label in the Labels table of [../tracker/SKILL.md](../tracker/SKILL.md) that the repo lacks. List existing labels with `gh label list --repo <repo> --limit 200 --json name`, then run `gh label create <name> --repo <repo> --description "<means>"` only for missing ones. Never edit or delete existing labels.
+
+4. **Instructions file.** Create files as agreed in step 2. Then write this block in the chosen file, filling in the tracker:
+
+   ```markdown
+   ## Devkit
+
+   Work is tracked in <GitHub Issues on owner/name | local files under `.devkit/`>. For any goal, feature, ticket or spec work, load the `tracker` skill. Devkit settings are in `.devkit/config.yml`.
+   ```
+
+   If a `## Devkit` section already exists, replace it, up to the next `## ` heading, rather than adding a second one. Change nothing else in the file.
+
+5. **Allowlist**, if accepted: add the rules to `permissions.allow` in `.claude/settings.json`, creating the file if needed. Keep every existing setting and rule, and skip rules already there.
 
 ## 5. Report
 
-Say what was written and created, and tell the user to commit `.devkit/`. Do not commit.
+Say what was written and created, and tell the user to commit `.devkit/`, the instructions file and `.claude/settings.json`. Do not commit.
