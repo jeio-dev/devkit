@@ -17,6 +17,7 @@ Gather these without asking:
 - **Test command.** Find it in the project's own files: `package.json` scripts (use the package manager its lockfile names), `Makefile`, `pyproject.toml`, `Cargo.toml`, `go.mod` and the like. npm's placeholder `echo "Error: no test specified" && exit 1` counts as none. If there is none, stop and say so: build and review-fix work test-first and cannot run without one. The user can add a test runner, or give the command, and re-run.
 - **Default branch.** With a remote, `git symbolic-ref --short refs/remotes/origin/HEAD` (drop the `origin/`); otherwise `git branch --show-current`. For GitHub, step 3 reads it from GitHub instead.
 - **Instructions file.** Which of `CLAUDE.md`, `AGENTS.md` and `CLAUDE.local.md` exist at the repo root.
+- **Drafts ignored.** Whether `.gitignore` at the repo root already lists `.devkit/drafts/`.
 
 ## 2. Propose
 
@@ -30,6 +31,7 @@ Send one message the user can accept in a word, or correct line by line:
   - `CLAUDE.md` exists: use it, unless all it holds is an `@AGENTS.md` import; then use `AGENTS.md`.
   - Only `AGENTS.md` exists: use it. Claude Code reads `AGENTS.md` when there is no `CLAUDE.md`. If `CLAUDE.local.md` exists, say that it stops Claude Code from reading `AGENTS.md`, and propose adding an `@AGENTS.md` line to it.
   - Neither exists: ask which to create; don't pick for them.
+- **Drafts folder**: add `.devkit/drafts/` to `.gitignore` (creating it if missing), so interview drafts stay out of commits. Say if it's already there.
 - **Permission allowlist**, recommended: add these rules to `.claude/settings.json` so Devkit skills don't stop for prompts mid-run. List them in the message.
   - Always: `Bash(git status:*)`, `Bash(git diff:*)`, `Bash(git log:*)`, `Bash(git switch:*)`, `Bash(git add:*)`, `Bash(git commit:*)`, and `Bash(<test command>:*)`.
   - GitHub: also `Bash(git push:*)`, `Bash(gh issue:*)`, `Bash(gh pr:*)`, `Bash(gh api:*)`.
@@ -75,8 +77,10 @@ Run each check in order. If one fails, stop, report the failure and how to fix i
 
    If a `## Devkit` section already exists, replace it, up to the next `## ` heading, rather than adding a second one. Change nothing else in the file.
 
-5. **Allowlist**, if accepted: add the rules to `permissions.allow` in `.claude/settings.json`, creating the file if needed. Keep every existing setting and rule, and skip rules already there.
+5. **`.gitignore`**: add a `.devkit/drafts/` line, creating the file if needed. Skip it if the line is already there.
+
+6. **Allowlist**, if accepted: add the rules to `permissions.allow` in `.claude/settings.json`, creating the file if needed. Keep every existing setting and rule, and skip rules already there.
 
 ## 5. Report
 
-Say what was written and created, and tell the user to commit `.devkit/`, the instructions file and `.claude/settings.json`. Do not commit.
+Say what was written and created, including the `.gitignore` line, and tell the user to commit `.devkit/`, `.gitignore`, the instructions file and `.claude/settings.json`. Do not commit.
