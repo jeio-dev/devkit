@@ -4,6 +4,7 @@ Each case is a folder with `prompt.md` (the user's message, plus run limits in t
 
 - `interview/`: cases for the `interview` skill.
 - `define-feature/`: cases for `define-feature`.
+- `define-goal/`: cases for `define-goal`.
 
 ## One prompt per case
 
