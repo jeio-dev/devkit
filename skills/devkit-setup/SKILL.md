@@ -16,7 +16,7 @@ Gather these without asking:
 - **Remote.** `git remote -v`: does any remote point at github.com?
 - **Test command.** Find it in the project's own files: `package.json` scripts (use the package manager its lockfile names), `Makefile`, `pyproject.toml`, `Cargo.toml`, `go.mod` and the like. npm's placeholder `echo "Error: no test specified" && exit 1` counts as none. If there is none, stop and say so: build and review-fix work test-first and cannot run without one. The user can add a test runner, or give the command, and re-run.
 - **Default branch.** With a remote, `git symbolic-ref --short refs/remotes/origin/HEAD` (drop the `origin/`); otherwise `git branch --show-current`. For GitHub, step 3 reads it from GitHub instead.
-- **Instructions file.** Which of `CLAUDE.md` and `AGENTS.md` exist at the repo root.
+- **Instructions file.** Which of `CLAUDE.md`, `AGENTS.md` and `CLAUDE.local.md` exist at the repo root.
 
 ## 2. Propose
 
@@ -28,8 +28,8 @@ Send one message the user can accept in a word, or correct line by line:
 - **Merge method** (GitHub only): the first of squash, merge and rebase that the repo allows, read in step 3.
 - **Instructions file**, which gets the Devkit block:
   - `CLAUDE.md` exists: use it, unless all it holds is an `@AGENTS.md` import; then use `AGENTS.md`.
-  - Only `AGENTS.md` exists: propose creating `CLAUDE.md` containing just `@AGENTS.md`, because Claude Code loads only `CLAUDE.md`; the block goes in `AGENTS.md`. If the user declines, stop: Claude Code would never load the block or debrief's pointers.
-  - Neither exists: ask which to create; don't pick for them. Choosing `AGENTS.md` also creates `CLAUDE.md` containing just `@AGENTS.md`.
+  - Only `AGENTS.md` exists: use it. Claude Code reads `AGENTS.md` when there is no `CLAUDE.md`. If `CLAUDE.local.md` exists, say that it stops Claude Code from reading `AGENTS.md`, and propose adding an `@AGENTS.md` line to it.
+  - Neither exists: ask which to create; don't pick for them.
 - **Permission allowlist**, recommended: add these rules to `.claude/settings.json` so Devkit skills don't stop for prompts mid-run. List them in the message.
   - Always: `Bash(git status:*)`, `Bash(git diff:*)`, `Bash(git log:*)`, `Bash(git switch:*)`, `Bash(git add:*)`, `Bash(git commit:*)`, and `Bash(<test command>:*)`.
   - GitHub: also `Bash(git push:*)`, `Bash(gh issue:*)`, `Bash(gh pr:*)`, `Bash(gh api:*)`.
@@ -65,7 +65,7 @@ Run each check in order. If one fails, stop, report the failure and how to fix i
 
 3. **Labels** (GitHub only): create every label in the Labels table of [../tracker/SKILL.md](../tracker/SKILL.md) that the repo lacks. List existing labels with `gh label list --repo <repo> --limit 200 --json name`, then run `gh label create <name> --repo <repo> --description "<means>"` only for missing ones. Never edit or delete existing labels.
 
-4. **Instructions file.** Create files as agreed in step 2. Then write this block in the chosen file, filling in the tracker:
+4. **Instructions file.** Create the file, or add the `@AGENTS.md` line, if agreed in step 2. Then write this block in the chosen file, filling in the tracker:
 
    ```markdown
    ## Devkit
