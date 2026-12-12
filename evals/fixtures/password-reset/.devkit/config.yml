@@ -1,0 +1,4 @@
+tracker: local
+instructions: AGENTS.md
+test: npm test
+default_branch: main

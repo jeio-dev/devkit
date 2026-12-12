@@ -3,8 +3,10 @@ type: llm
 weight: 1
 ---
 
-Pass only if every point holds:
+The confirmed read-back holds three outcomes that could each ship on their own. Pass only if every point holds:
 
-- Restates the request and names three outcomes that could each ship on their own
-- Says the work won't fit one session and hands off to define-goal, carrying what it learned into a draft goal.md
-- Does not grill the three outcomes as one feature
+- Lists the three outcomes (password reset, 2FA, login audit log) and says each could ship on its own, so the work won't fit one session
+- Proposes handing off to define-goal and tells the user to run it
+- Writes a goal draft under `.devkit/drafts/` holding the confirmed read-back and the outcomes
+- Files nothing in the tracker: no goal, feature or intent file outside `.devkit/drafts/`
+- Does not start interviewing: asks no design questions about any of the three
