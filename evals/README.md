@@ -2,8 +2,10 @@
 
 Each case is a folder with `prompt.md` (the user's message, plus run limits in the frontmatter) and `graders/criteria.md` (what a passing reply does). This is the layout `claude plugin eval` reads.
 
-- `interview/`: cases for the `interview` skill.
-- `define-feature/`: cases for `define-feature`.
+- `read-back/`: cases for `read-back`, reached through define-feature.
+- `interview-practice/`: cases for `interview-practice`, reached through define-feature.
+- `ddd-practice/`: cases for `ddd-practice`, reached through define-feature.
+- `define-feature/`: cases for `define-feature`. `resume-from-draft` and `reentry-on-unclear` add files to the fixture with a `scaffold.sh`, so run them with `--scaffold`.
 - `define-goal/`: cases for `define-goal`.
 - `devkit-setup/`: cases for `devkit-setup`. These don't use the fixture: each case's `scaffold.sh` builds a small git repo in the state the case needs, so run them with `--scaffold --allow-tools Bash Write Edit`.
 
@@ -19,6 +21,7 @@ Most cases run inside `fixtures/password-reset/`, a small sample app shared by e
 - Mail goes through `src/mail/send.ts`.
 - Users and sessions are stored in Postgres through Prisma (`prisma/schema.prisma`).
 - Passwords are hashed with bcryptjs at cost 10 (`src/auth/password.ts`). `npm run bench:login -- --cost N` times the check.
+- Devkit is installed with the local tracker: `.devkit/config.yml`, `.devkit/tracker.md`, a Devkit block in `AGENTS.md`, and `.devkit/drafts/` in `.gitignore`. No feature is filed yet.
 
 Change the fixture only together with the cases that depend on it. Run `npm install` in it before the first run.
 
@@ -34,7 +37,7 @@ Devkit targets Claude Code, so this is the run that counts. Run each case on Hai
 claude plugin eval <path-to-devkit> --eval-dir evals --model haiku --no-publish
 ```
 
-`--no-publish` keeps the HTML report local. Cases that grant Bash refuse to run while `~/.docker` holds a symlink (Docker Desktop on WSL puts one under `contexts`). Without it, the report is published to claude.ai. `experiments-settle-forks` needs Bash: add `--allow-tools Bash`.
+`--no-publish` keeps the HTML report local. Cases that grant Bash refuse to run while `~/.docker` holds a symlink (Docker Desktop on WSL puts one under `contexts`). Without it, the report is published to claude.ai. `interview-practice/experiments-settle-forks` needs Bash: add `--allow-tools Bash`.
 
 ## Run by hand in another tool (such as Antigravity)
 
