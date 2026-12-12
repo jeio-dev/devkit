@@ -2,15 +2,19 @@
 set -euo pipefail
 git init -q
 echo "# sample app" > README.md
-mkdir -p .devkit/tickets
-printf "tracker: local\n" > .devkit/config.yml
-cat > .devkit/tickets/0001-sign-in-copy.md <<EOF
+cat > package.json <<'EOF'
+{ "name": "sample-app", "private": true, "scripts": { "test": "node --test" } }
+EOF
+printf '# Sample app\n\n## Devkit\n\nWork is tracked in local files under `.devkit/`. For any goal, feature, ticket or spec work, load the `tracker` skill. Devkit settings are in `.devkit/config.yml`.\n' > CLAUDE.md
+mkdir -p .devkit/sign-in-copy
+printf 'tracker: local\ninstructions: CLAUDE.md\ntest: npm test\ndefault_branch: main\n' > .devkit/config.yml
+printf '<!-- devkit tracker template: local, version 1 -->\n# Tracker: local files\n' > .devkit/tracker.md
+cat > .devkit/sign-in-copy/intent.md <<'EOS'
 ---
-id: 0001
 title: Fix sign-in error copy
 status: open
-labels: [ticket]
+labels: [feature]
 ---
-EOF
+EOS
 git add -A
 git -c user.email=eval@example.com -c user.name=eval commit -qm init
