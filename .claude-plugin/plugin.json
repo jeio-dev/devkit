@@ -1,0 +1,6 @@
+{
+  "name": "devkit",
+  "description": "A solo developer loop as Agent Skills: scope, specify, build test-first, inspect, close and debrief, with a local or GitHub tracker.",
+  "version": "0.1.0",
+  "license": "MIT"
+}

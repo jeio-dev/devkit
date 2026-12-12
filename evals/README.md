@@ -5,6 +5,7 @@ Each case is a folder with `prompt.md` (the user's message, plus run limits in t
 - `interview/`: cases for the `interview` skill.
 - `define-feature/`: cases for `define-feature`.
 - `define-goal/`: cases for `define-goal`.
+- `devkit-setup/`: cases for `devkit-setup`. These don't use the fixture: each case's `scaffold.sh` builds a small git repo in the state the case needs, so run them with `--scaffold --allow-tools Bash Write Edit`.
 
 ## One prompt per case
 
@@ -21,6 +22,8 @@ Most cases run inside `fixtures/password-reset/`, a small sample app shared by e
 
 Change the fixture only together with the cases that depend on it. Run `npm install` in it before the first run.
 
+Move the fixture's `node_modules` out of `evals/` before any run: the runner refuses every case while it is there, because npm's hard-linked `.bin` files count as one file reachable by two names.
+
 Copy the fixture outside this repo for each run. Run in place, it would also load Devkit's own `CLAUDE.md` and `AGENTS.md` from the folders above it, and that would skew the results. Wiring that copy into `claude plugin eval` is still to do.
 
 ## Run in Claude Code
@@ -31,7 +34,7 @@ Devkit targets Claude Code, so this is the run that counts. Run each case on Hai
 claude plugin eval <path-to-devkit> --eval-dir evals --model haiku --no-publish
 ```
 
-`--no-publish` keeps the HTML report local. Without it, the report is published to claude.ai. `experiments-settle-forks` needs Bash: add `--allow-tools Bash`.
+`--no-publish` keeps the HTML report local. Cases that grant Bash refuse to run while `~/.docker` holds a symlink (Docker Desktop on WSL puts one under `contexts`). Without it, the report is published to claude.ai. `experiments-settle-forks` needs Bash: add `--allow-tools Bash`.
 
 ## Run by hand in another tool (such as Antigravity)
 
