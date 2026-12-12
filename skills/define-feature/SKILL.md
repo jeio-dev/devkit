@@ -37,7 +37,7 @@ Checkpoint after the read-back is confirmed and after every answered round. Make
 
 ## 1. Start
 
-- **An `unclear` follow-up ticket**: go to [Re-entry](#re-entry-on-an-unclear-follow-up).
+- **An `unclear` follow-up ticket**: go to **Re-entry on an `unclear` follow-up** below.
 - **A feature draft exists** in `.devkit/drafts/` for this feature: offer to resume (or resume, if the user already asked). On resume, read only the draft, skip to step 4, and ask the next frontier: its open questions and whatever its decisions unblock. Don't replay the conversation or re-ask anything it settles. If several feature drafts exist and the request doesn't say which, list them and ask.
 - **A feature of a goal**: Read doc the goal, and take this feature's line and the open questions define-goal passed down for it. Those questions join the first round.
 
