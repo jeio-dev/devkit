@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Adds a define-feature draft to the fixture, as if an earlier session stopped after round 2.
 set -euo pipefail
+"$(dirname "$0")/../../fixtures/use-password-reset.sh"
 mkdir -p .devkit/drafts
 cat > .devkit/drafts/password-reset.md <<'EOF'
 # Draft: password-reset

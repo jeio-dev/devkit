@@ -21,6 +21,6 @@ That is the whole reply: two or three sentences and the question. Add nothing th
 
 - **Explicit yes** ("yes", "right", "correct"): the read-back is agreed. Hand back to the calling skill.
 - **A correction**, however small: write the whole read-back again, goal and problem, with the fix in it, and ask "Is that right?" again. Never carry on from a partly corrected read-back.
-- **Anything else** (a hedge like "kind of", a question, a yes with a "but"): not a yes. Ask what to change, then write the whole read-back again.
+- **Anything else** (a hedge like "kind of", a question, a yes with a "but"): not a yes. Ask what to change and stop. Once they answer, write the whole read-back again with their change, and ask "Is that right?" again.
 
 There is no round limit. Loop until the user says yes.

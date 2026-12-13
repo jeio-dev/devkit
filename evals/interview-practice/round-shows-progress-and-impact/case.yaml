@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: interview-practice-round-shows-progress-and-impact
+context:
+  scaffold_script: scaffold.sh

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Adds a filed password-reset feature and an `unclear` follow-up ticket to the fixture's local tracker.
 set -euo pipefail
+"$(dirname "$0")/../../fixtures/use-password-reset.sh"
 mkdir -p .devkit/password-reset/tickets
 cat > .devkit/password-reset/intent.md <<'EOF'
 ---
