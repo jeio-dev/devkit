@@ -7,6 +7,11 @@ Each case is a folder with `prompt.md` (the user's message, plus run limits in t
 - `ddd-practice/`: cases for `ddd-practice`, reached through define-feature.
 - `define-feature/`: cases for `define-feature`. `resume-from-draft` and `reentry-on-unclear` also add files to the fixture in their `scaffold.sh`.
 - `define-goal/`: cases for `define-goal`.
+- `make-spec/`: cases for `make-spec`. Except `no-intent-points-to-define-feature`, each `scaffold.sh` adds a filed password-reset feature with `fixtures/add-password-reset-feature.sh`.
+- `sdd-practice/`: cases for `sdd-practice`, reached through make-spec.
+- `bdd-practice/`: cases for `bdd-practice`, reached through make-spec.
+- `build/`: cases for `build`. The cases that stop and ask need no Bash. `whole-spec-is-one-ticket`, `next-ready-ticket-gets-its-own-branch` and `wip-limit-warns-and-continues` build in a git repo on `main`, so they need `--allow-tools Bash`.
+- `tdd-practice/`: cases for `tdd-practice`, reached through build. All need `--allow-tools Bash`. `fixes-the-code-not-the-assertion` starts from earlier unfinished work on branch `password-reset`.
 - `devkit-setup/`: cases for `devkit-setup`. These don't use the fixture: each case's `scaffold.sh` builds a small git repo in the state the case needs, so run them with `--scaffold --allow-tools Bash Write Edit`.
 
 ## One prompt per case
@@ -23,6 +28,8 @@ Every case outside `devkit-setup/` runs inside a copy of `fixtures/password-rese
 - Passwords are hashed with bcryptjs at cost 10 (`src/auth/password.ts`). `npm run bench:login -- --cost N` times the check.
 - Devkit is installed with the local tracker: `.devkit/config.yml`, `.devkit/tracker.md`, a Devkit block in `AGENTS.md`, and `.devkit/drafts/` in `.gitignore`. No feature is filed yet.
 
+`fixtures/add-password-reset-feature.sh` adds a filed local password-reset feature on top of the copy: its intent.md, and on request the glossary, a spec, tickets, two in-progress features and a git repo. Its header lists the options. Every make-spec, sdd-practice, bdd-practice, build and tdd-practice case uses it, so they share one intent and one spec.
+
 Change the fixture only together with the cases that depend on it. Run `npm install` in it before the first run.
 
 Move the fixture's `node_modules` out of `evals/` before any run: the runner refuses every case while it is there, because npm's hard-linked `.bin` files count as one file reachable by two names.
@@ -37,7 +44,7 @@ Devkit targets Claude Code, so this is the run that counts. Run each case on Hai
 claude plugin eval <path-to-devkit> --eval-dir evals --model haiku --scaffold --no-publish
 ```
 
-`--no-publish` keeps the HTML report local. `--case` matches the `name` in `case.yaml` (such as `read-back-hedge-is-not-agreement`), not the folder name. Cases that grant Bash refuse to run while `~/.docker` holds a symlink (Docker Desktop on WSL puts one under `contexts`). Without it, the report is published to claude.ai. `interview-practice/experiments-settle-forks` needs Bash: add `--allow-tools Bash`.
+`--no-publish` keeps the HTML report local. `--case` matches the `name` in `case.yaml` (such as `read-back-hedge-is-not-agreement`), not the folder name. Cases that grant Bash refuse to run while `~/.docker` holds a symlink (Docker Desktop on WSL puts one under `contexts`). Without it, the report is published to claude.ai. `interview-practice/experiments-settle-forks`, the `tdd-practice` cases and the three building `build` cases need Bash: add `--allow-tools Bash`.
 
 ## Run by hand in another tool (such as Antigravity)
 
