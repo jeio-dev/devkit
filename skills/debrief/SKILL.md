@@ -5,7 +5,7 @@ description: Looks back over a Devkit feature or goal for what went wrong, trace
 
 # Debrief
 
-Load `tracker` for every tracker operation. If Devkit isn't set up, it stops and points to `/devkit-setup`.
+Load `tracker` for every tracker operation. If Devkit isn't set up, it stops and points to `/devkit-setup`. Load `ddd-practice` only when a lesson routes to the glossary: it words the entry.
 
 Read `.devkit/config.yml` for `instructions`, `test`, `typecheck` (optional) and `default_branch`.
 
@@ -13,7 +13,7 @@ debrief proposes. It changes no file, standard, check or tracker record until th
 
 ## 1. Level and evidence
 
-The level is the one the user or close names: **feature** or **goal**. If none is named, a named goal is goal level; otherwise the feature of the current branch is feature level. If that is unclear, ask.
+The level is the one the user or close names: **feature** or **goal**, with the feature or goal id close gave. If none is named, a named goal is goal level and a named feature is feature level; otherwise the feature of the current branch is feature level. If that is unclear, ask.
 
 - **Feature.** Read the feature with its comments, run Children and Read each ticket with its comments: inspect and review-fix records, follow-ups (`bug`, `spec-gap`, `unclear`) and their `Found in:` lines. Read doc `spec` for what Resolved says. Read `git log` of the work. Use the session too, if the conversation holds it, including what the user corrected.
 - **Goal.** Read the goal with its comments and run Children. Read each feature with its comments for its `debrief: feature` record (tracker's Debrief records). Say which features have none; don't rebuild them here.
@@ -34,7 +34,7 @@ Give each lesson one change, from this table:
 | A judgement call the reviewer missed | `CODING_STANDARDS.md`, which inspect reads |
 | Took long to find a file or fact | A navigation pointer in the instructions file |
 | A tracker convention | `.devkit/tracker.md` |
-| A domain misunderstanding | A glossary entry |
+| A domain misunderstanding | A glossary entry, proposed with `ddd-practice` |
 | Needed information it couldn't reach | Wider access: an allowlist rule, or a log teed to a file |
 | A flaw in how a Devkit skill works | A drafted issue for the Devkit repo |
 | A one-off, unlikely to repeat | Nowhere |
@@ -59,7 +59,7 @@ Do only what was picked, in each route's home:
 - **Standard**: add the line to `CODING_STANDARDS.md`, creating it if absent.
 - **Pointer**: add one line to the `instructions` file, outside the `## Devkit` block.
 - **Tracker convention**: edit `.devkit/tracker.md`, leaving its version line alone.
-- **Glossary**: write the entry in the format of [../ddd-practice/GLOSSARY-FORMAT.md](../ddd-practice/GLOSSARY-FORMAT.md).
+- **Glossary**: write the entry ddd-practice proposed, in its glossary format.
 - **Access**: add the allowlist rule or script the user picked.
 - **Devkit issue**: show the final text again, to file. Write it nowhere.
 - **Pruning**: remove or move the picked lines.

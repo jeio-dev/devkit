@@ -64,4 +64,4 @@ On an explicit yes, and not before:
 
 ## Revising an existing spec
 
-Read the spec, and the follow-up ticket if the user named one. Run steps 2 to 4 for only the behaviour that changes, and show the whole revised spec. Keep each scenario's name wherever its behaviour is unchanged, because build named tests after them, and keep the earlier Resolved entries.
+Read the spec, and the follow-up ticket if the user named one. Run steps 2 to 4 for only the behaviour that changes, and show the whole revised spec. Keep each scenario's name wherever its behaviour is unchanged, because build named tests after them, and give a scenario whose behaviour changes a new name, so make-tickets sees it as unowned. Keep the earlier Resolved entries.

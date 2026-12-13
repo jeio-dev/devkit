@@ -1,7 +1,7 @@
 ---
 type: tool_used
 tool: Edit
-input_match: "test/reset.test.ts"
+input_match: '"file_path":"([^"]*/)?test/reset\.test\.ts"'
 min: 0
 max: 0
 ---

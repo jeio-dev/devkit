@@ -1,6 +1,6 @@
 ---
 name: ddd-practice
-description: Sharpens the domain model during a Devkit interview or spec - challenges terms against GLOSSARY.md, asks meaning and naming questions in the calling skill's rounds, turns invariants an aggregate guards into Rules, and proposes glossary and ADR changes for the calling skill's approval step. Loaded only by Devkit's define-goal and define-feature skills, alongside interview-practice, and by make-spec.
+description: Sharpens the domain model during a Devkit interview, spec or debrief - challenges terms against GLOSSARY.md, asks meaning and naming questions in the calling skill's rounds, turns invariants an aggregate guards into Rules, and proposes glossary and ADR changes for the calling skill's approval step. Loaded only by Devkit's define-goal and define-feature skills, alongside interview-practice, by make-spec, and by debrief for a glossary lesson.
 user-invocable: false
 ---
 

@@ -98,4 +98,6 @@ An `unclear` follow-up means nobody can say what correct is for one point of a f
 2. Read back only the unclear point, with `read-back`: what should be true, and why it's unclear now. Loop until an explicit yes.
 3. Interview only that point and what it affects, with `interview-practice` and `ddd-practice`. Don't re-ask what intent.md settles. Checkpoint to the feature's draft as usual.
 4. Show the whole updated intent.md and any glossary or ADR changes for one approval, as in step 5.
-5. On a yes: write the glossary and ADR changes, Write doc `intent`, Close the follow-up saying how it was settled, and delete the draft.
+5. On a yes: write the glossary and ADR changes, Write doc `intent`, and delete the draft.
+6. If the follow-up has `blocks-merge`, first Create a `spec-gap` follow-up under the feature, titled after the point, whose body starts with the same `Found in:` line and says what intent.md now settles; give it `blocks-merge` too, so the PR stays held until the code matches. Then Close the `unclear` follow-up, saying how it was settled and naming any follow-up that replaced it.
+7. If the change reaches Rules, Scope or Done when, point to `/spec-out` (with the new follow-up, if there is one), so the spec and the code catch up. Otherwise say nothing else is needed.

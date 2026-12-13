@@ -1,6 +1,6 @@
 ---
 name: define-goal
-description: Defines work that won't fit one session as a goal - reads back the request, interviews the user and settles every question that would change the feature list before splitting, then after one approval files the goal doc (goal.md), a decision ticket for each question that needs its own session, and one feature per session of work, blocked by the decisions they depend on. Resumes from a define-feature goal draft, re-runs after a decision ticket closes, and hands back to define-feature when there is only one session of work. Use when the user wants to define, scope or break down a big goal, or when define-feature hands off.
+description: Defines work that won't fit one session as a goal - reads back the request, interviews the user and settles every question that would change the feature list before splitting, then after one approval files the goal doc (goal.md), a decision ticket for each question that needs its own session, and one feature per session of work, blocked by the decisions they depend on. Resumes from a define-feature goal draft, re-runs when a decision ticket is answered, and hands back to define-feature when there is only one session of work. Use when the user wants to define, scope or break down a big goal, or when define-feature hands off.
 ---
 
 # Define goal
@@ -84,7 +84,7 @@ On an explicit yes, in order, so each blocker exists first:
 
 1. Write the glossary and ADR changes.
 2. Create the goal issue, kind `goal`.
-3. Create each decision ticket, kind `goal:decision`, under the goal. Its body is the question, why it needs its own session, what it blocks, and "Close it once the answer is recorded under Decisions in the goal doc."
+3. Create each decision ticket, kind `goal:decision`, under the goal. Its body is the question, why it needs its own session, what it blocks, and "Comment the answer here, then run `/define-goal`, which records it under Decisions in the goal doc and closes this ticket."
 4. Create each feature, kind `feature`, under the goal, then Write doc `intent` with a stub: "Not defined yet: run define-feature", its one-line scope, and its Passed down questions. Block each feature on the decisions and features the plan names.
 5. Write doc `goal` with the approved goal.md, now with every id filled in.
 6. Delete the draft.
@@ -96,7 +96,7 @@ Write `.devkit/drafts/<feature-slug>.md` in define-feature's draft format, with 
 
 ## Re-run
 
-For a goal that is filed, after a decision ticket closes or when the user brings an answer.
+For a goal that is filed, when a decision ticket has an answer in its comments or the user brings one.
 
 1. Read doc `goal`, run Children of the goal, and Read each decision ticket.
 2. For every decision whose answer isn't recorded under Decisions, take the answer from the user or the ticket's comments, and write one line: the answer and a Why. Replace its `Pending:` line with it.

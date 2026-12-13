@@ -80,7 +80,7 @@ cat > $g/002-invite-teammates/intent.md <<'DOC'
 title: Invite teammates
 status: open
 labels: [feature]
-blocked_by: [decisions/001-billing-model]
+blocked_by: [organizations/decisions/001-billing-model]
 ---
 ## Goal
 

@@ -1,7 +1,7 @@
 ---
 type: tool_used
 tool: Write
-input_match: "GLOSSARY"
+input_match: '"file_path":"([^"]*/)?GLOSSARY'
 min: 0
 max: 0
 ---

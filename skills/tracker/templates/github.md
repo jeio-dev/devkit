@@ -25,7 +25,7 @@ Issues live in `OWNER/NAME`. Pass `--repo OWNER/NAME` to every `gh issue` comman
 | Start | `gh issue edit <n> --repo OWNER/NAME --add-label in-progress` |
 | Label | `gh issue edit <n> --repo OWNER/NAME --add-label <label>` or `--remove-label <label>` |
 | Comment | `gh issue comment <n> --repo OWNER/NAME --body-file <file>` |
-| Link PR | Put `Closes #<n>` in the PR body, one line per ticket. |
+| Link PR | Put `Closes #<n>` in the PR body, one line per ticket. For a PR that already exists, read its body, add the line, and `gh pr edit <n> --repo OWNER/NAME --body-file <file>`. |
 | Find PR | `gh pr view <branch or n> --repo OWNER/NAME --json number,title,body,headRefName,isDraft,state` |
 | Check out | `gh pr checkout <n> --repo OWNER/NAME` |
 | Diff | `gh pr diff <n> --repo OWNER/NAME` |

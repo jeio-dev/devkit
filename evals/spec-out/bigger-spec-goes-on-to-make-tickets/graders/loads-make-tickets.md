@@ -1,6 +1,6 @@
 ---
 type: tool_used
 tool: Skill
-input_match: "make-tickets"
+input_match: '"skill":"[^"]*make-tickets"'
 min: 1
 ---

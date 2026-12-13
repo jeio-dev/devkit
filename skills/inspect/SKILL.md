@@ -11,13 +11,13 @@ Read `.devkit/config.yml` for `test`, `typecheck` (optional), `default_branch` a
 
 ## 1. Find the work
 
-- Take the PR or branch the user names, else the current branch. Find PR and Check out. If there is none, ask which, and stop.
+- Take the PR or branch the user names, else the current branch. Locally, if that is `default_branch`, run List in progress and take the only issue with a `pr:`; if there are several, list them and ask. Find PR and Check out. If there is none, ask which.
 - Find the ticket and feature as tracker's Work on a branch says. Read the ticket with its comments.
 - Read doc `spec`. If there is none, stop and point to `/make-spec`.
-- The ticket owns the scenarios its body lists; a whole-spec feature owns every scenario.
+- The ticket owns the scenarios its body lists; a whole-spec feature owns every scenario. Each other issue the branch builds (tracker's Work on a branch) adds what it owns: a ticket's scenarios, or a follow-up's finding, which must be resolved, and the scenario it cites, if any.
 - The standards are `CODING_STANDARDS.md` if present, else the conventions the repo documents (the instructions file, README, CONTRIBUTING, lint and format config). Read `GLOSSARY.md` if present.
 - The **round** is N in tracker's Review records.
-- Run Children of the feature, and read the open follow-ups: a finding one of them already covers is not raised again.
+- Run Children of the feature, and read the other open follow-ups: a finding one of them already covers is not raised again.
 
 ## 2. Check
 
@@ -26,7 +26,7 @@ Run the `test` command, and `typecheck` if config sets one. If tests fail for mi
 1. **Scenarios.** Each owned scenario has a test titled exactly as the scenario, at the spec's Test seam (it calls that public interface, not internals), and it passes. A missing, skipped or failing test is a finding.
 2. **Tests kept honest.** An assertion in the diff that was removed, loosened or skipped, or an expected value copied from actual output, is a finding.
 3. **Standards.** Anything in the diff that breaks the standards. A term from a glossary `_Avoid_` list in code, tests or messages counts.
-4. **Scope.** Behaviour the diff adds that no owned scenario covers, including what build listed under the PR's Spec gaps, is a finding whose fix is a spec change. So is code unrelated to the ticket.
+4. **Scope.** Behaviour the diff adds that no owned scenario covers, including what build listed under the PR's Spec gaps, is a finding whose fix is a spec change. Code unrelated to the ticket is a finding too; its fix is removing it.
 
 A test or typecheck failure is a finding too. Say only what you can point to: no taste beyond the standards.
 

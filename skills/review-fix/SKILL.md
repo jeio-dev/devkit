@@ -1,6 +1,6 @@
 ---
 name: review-fix
-description: Acts on inspect's findings for a Devkit PR or branch - fixes only the flagged findings, test-first where coverage is missing, with no new features or refactors, then hands back to inspect. Runs at most two fix rounds; after a third failing inspect it files each unresolved finding as a follow-up ticket (bug, spec-gap or unclear) under the feature, adds blocks-merge to blocking ones and puts the PR in draft. Use when inspect returned findings.
+description: Acts on inspect's findings for a Devkit PR or branch - fixes only the flagged findings, test-first where coverage is missing, with no new features or refactors, then hands back to inspect. Runs at most two fix rounds; after a third failing inspect it files each unresolved finding as a follow-up ticket (bug, spec-gap or unclear) under the feature, adds blocks-merge to blocking ones and puts the PR in draft. A finding that needs a spec change is filed as a follow-up in any round, never fixed in code. Use when inspect returned findings.
 ---
 
 # Review fix
@@ -11,7 +11,7 @@ Read `.devkit/config.yml` for `test`, `typecheck` (optional), `default_branch` a
 
 ## 1. Find the findings
 
-Find the work as inspect does: the PR or branch the user names, else the current branch. Check out the branch, find its ticket and feature (tracker's Work on a branch), and Read the ticket with its comments. Take the latest `inspect round` comment (tracker's Review records):
+Find the work as inspect does: the PR or branch the user names, else the current branch (locally, from `default_branch`, the only issue in progress with a `pr:`). Check out the branch, find its ticket and feature (tracker's Work on a branch), and Read the ticket with its comments. Take the latest `inspect round` comment (tracker's Review records):
 
 - **None**: nothing to fix yet. Point to `/inspect`, and stop.
 - **A pass**: nothing to fix. Point to `/close`, and stop.

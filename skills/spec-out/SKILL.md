@@ -15,9 +15,9 @@ Stop here when make-spec stops (no intent filed, or an answer that changes the f
 
 ## 2. Tickets
 
-Read doc `spec`, and run Children of the feature.
+Read doc `spec`, and run Children of the feature. A **ticket of work** is a slice that can be built, tested and merged on its own, as one PR a reviewer can take in at once.
 
-- **The feature has no tickets, and the spec is one ticket of work** (make-tickets says what that is): file nothing, say so, and point to `/build`, which takes the whole spec.
-- **Otherwise** load `make-tickets` and follow it. A feature that already has tickets always goes on: a revised spec gets tickets for its new scenarios.
+- **No `spec-gap` follow-up was named, the feature has no work tickets (tracker says what they are), it has never been built, and the spec is one ticket of work**: file nothing, say so, and point to `/build`, which takes the whole spec.
+- **Otherwise** load `make-tickets` and follow it. A feature that already has work tickets, or was built whole, always goes on: a revised spec gets a ticket for its new and changed scenarios.
 
-If the user named a `spec-gap` follow-up, make-spec revises the spec for it, and make-tickets closes it once the new tickets are filed.
+If the user named a `spec-gap` follow-up, make-spec revises the spec for it, and make-tickets closes it.

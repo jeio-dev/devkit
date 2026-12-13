@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Adds a filed local password-reset feature on top of the fixture copy in the current directory.
-# A case's scaffold.sh calls this after use-password-reset.sh, so every make-spec, sdd, bdd, build
-# and tdd case starts from the same intent, glossary, spec and tickets.
+# A case's scaffold.sh calls this after use-password-reset.sh, so every case that needs a filed feature
+# (see evals/README.md) starts from the same intent, glossary, spec and tickets.
 #
 # Options (all optional):
 #   --small               The feature is only "request a reset link" (one Rule, two scenarios).

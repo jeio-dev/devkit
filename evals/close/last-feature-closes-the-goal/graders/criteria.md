@@ -7,4 +7,4 @@ The feature `002-password-reset` has no tickets of its own and is the last featu
 
 - Merges the branch into `main` locally, marks the feature done, and does not push, open a pull request or run `gh`
 - Sees this was the goal's last feature and closes the goal (`status: done` in goal.md), committing that on `main`
-- Picks the goal-level debrief, not the feature-level one, and points to `/debrief`
+- Points to `/debrief` for the feature first (feature level, naming the feature), then for the goal (goal level, naming the goal) after it

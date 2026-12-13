@@ -20,10 +20,12 @@ Every issue has exactly one kind label:
 | `goal` | none | define-goal |
 | `goal:decision` | its goal | define-goal |
 | `feature` | its goal, or none | define-feature |
-| `ticket` | its feature | make-tickets, review-fix |
+| `ticket` | its feature | make-tickets, review-fix, define-feature (a follow-up it replaces) |
 | `idea` | none | any step: a backlog capture |
 
-A review-fix follow-up is a `ticket` plus one of `bug`, `spec-gap` or `unclear`.
+A review-fix follow-up is a `ticket` plus one of `bug`, `spec-gap` or `unclear`. A **work ticket** is a `ticket` with none of those three: one that make-tickets filed. A follow-up owns the scenario its finding cites, if any.
+
+A **ticket of work** is a slice that can be built, tested and merged on its own, as one PR a reviewer can take in at once.
 
 ## Docs
 
@@ -35,7 +37,7 @@ A blocked-by link means the blocked issue cannot be built or tested until the bl
 
 ## Work on a branch
 
-build records which issue a branch builds, so inspect, review-fix and close can find it again. On GitHub, it is the PR body's `Closes #<n>`; locally, it is the issue whose `pr:` holds the branch (List in progress, then Read each). That issue is the ticket, or the feature itself when the spec is one ticket. Its feature is its Parent, or the issue itself when it is a feature.
+build records which issue a branch builds, so inspect, review-fix and close can find it again. On GitHub, it is the PR body's `Closes #<n>`; locally, it is the issue whose `pr:` holds the branch (List in progress, then Read each). That issue is the ticket, or the feature itself when the spec is one ticket. If several issues name the branch, the ticket is the one without a `Found in:` line; the others (follow-ups, or tickets filed for one) were built on it to unblock its merge and ride along, and merging the branch closes them too. Its feature is its Parent, or the issue itself when it is a feature.
 
 ## Review records
 
@@ -69,7 +71,7 @@ Local issues use the same names in `labels:`. devkit-setup creates any of these 
 | `ticket` | Part of a feature, owning named scenarios |
 | `idea` | A backlog capture, not yet defined |
 | `bug` | Follow-up: the spec is right, the code is wrong; re-enters at build |
-| `spec-gap` | Follow-up: the spec misses a case or contradicts itself; re-enters at make-spec |
+| `spec-gap` | Follow-up: the spec misses a case or contradicts itself; re-enters at spec-out |
 | `unclear` | Follow-up: nobody can say what correct is yet; re-enters at define-feature |
 | `in-progress` | Being built |
 | `blocks-merge` | A follow-up that keeps its PR in draft until fixed |
