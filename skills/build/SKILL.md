@@ -7,7 +7,7 @@ description: Builds one ticket of a Devkit feature test-first - takes the named 
 
 Load `tracker` for every tracker operation, and `tdd-practice` for the coding. If Devkit isn't set up, tracker stops and points to `/devkit-setup`.
 
-Read `.devkit/config.yml` for `test`, `default_branch`, the tracker, and `github.repo` and `github.merge_method`.
+Read `.devkit/config.yml` for `test`, `typecheck` (optional), `default_branch`, the tracker, and `github.repo` and `github.merge_method`.
 
 Build runs to the end without asking. It stops only where **Stops** says.
 
@@ -55,7 +55,7 @@ Run tdd-practice over the owned scenarios. It owns the TDD rules; this step owns
 
 A **green step** is a point where every test passes, except the current scenario's acceptance test, which may stay red while its inner unit cycles run.
 
-- In cycles, run the project's typecheck (if it has one) and the single test file.
+- In cycles, run the `typecheck` command if config sets one, and the single test file. If it sets none, skip it; don't look for one in the project's files.
 - Commit at each green step. Each refactor is its own commit. Stage only the code and tests by path; never `git add -A`.
 - Before finishing, run the full `test` command. Fix failures through tdd-practice; never by weakening a test. If it fails for missing dependencies, run the install command the lockfile implies (`npm ci` for `package-lock.json`).
 
