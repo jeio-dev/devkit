@@ -32,7 +32,9 @@ Check these before Start, in order. A stop writes no code, no tests and no ticke
 
 - **Manual ticket.** If it has the `manual` label, show its `## Manual steps` and wait until the user says they're done. Don't Start it before then. If it owns no scenarios, Close it then (no PR will) and take Next ready; otherwise build it.
 - **Open blockers.** If the user named a ticket and Open blockers lists any, list them and ask what to do.
-- **Spec gap.** For each owned scenario, read what it needs in order to pass. If it needs behaviour that no scenario covers and the code lacks (say its Given needs a state nothing at the seam can produce), stop. Name the missing behaviour, call it a spec gap, and point to `/make-spec`. Don't guess the behaviour or add a scenario.
+- **Spec gap.** For each owned scenario, read what it needs in order to pass. If it needs behaviour that no scenario covers and the code lacks (say its Given needs a state nothing at the seam can produce), stop. That holds even when you could build the behaviour to set up the Given: no scenario says how it should work, so building it is guessing. Name the missing behaviour, call it a spec gap, and point to `/make-spec`. Don't guess the behaviour or add a scenario.
+
+Make these checks even when something else will stop the build too, such as a missing tool, and report every stop that applies.
 
 These two can also turn up after the build has begun. Stop the same way, and leave the work already committed:
 
