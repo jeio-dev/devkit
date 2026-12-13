@@ -5,7 +5,7 @@ Each case is a folder with `prompt.md` (the user's message, plus run limits in t
 - `read-back/`: cases for `read-back`, reached through define-feature.
 - `interview-practice/`: cases for `interview-practice`, reached through define-feature.
 - `ddd-practice/`: cases for `ddd-practice`, reached through define-feature.
-- `define-feature/`: cases for `define-feature`. `resume-from-draft` and `reentry-on-unclear` also add files to the fixture in their `scaffold.sh`.
+- `define-feature/`: cases for `define-feature`. `resume-from-draft`, `approval-before-writing` and `reentry-on-unclear` also add files to the fixture in their `scaffold.sh`.
 - `define-goal/`: cases for `define-goal`. define-goal is run only by the user, so every case's prompt starts with `/define-goal`, and `trigger-no-plain-breakdown` checks that a plain request doesn't load it. `works-an-open-decision` uses the same filed goal as `rerun-after-a-decision-is-settled`, with no answer yet. `settles-split-questions-first` and `decision-ticket-for-own-session` carry the interview so far in the prompt. `resume-from-goal-draft`, `approved-goal-is-filed` and `rerun-after-a-decision-is-settled` add a goal draft or a filed goal (with a pending billing decision) to the fixture in their `scaffold.sh`.
 - `make-spec/`: cases for `make-spec`. Except `no-intent-points-to-define-feature`, each `scaffold.sh` adds a filed password-reset feature with `fixtures/add-password-reset-feature.sh`.
 - `sdd-practice/`: cases for `sdd-practice`, reached through make-spec.
@@ -47,10 +47,10 @@ Each case's `scaffold.sh` first runs `fixtures/use-password-reset.sh`, which cop
 Devkit targets Claude Code, so this is the run that counts. Run each case on Haiku, Sonnet and Opus. The runner also runs every case without the skill, as a baseline, and reports the difference.
 
 ```bash
-claude plugin eval <path-to-devkit> --eval-dir evals --model haiku --scaffold --no-publish
+claude plugin eval <path-to-devkit> --eval-dir evals --model haiku --scaffold --no-publish --allow-tools Write Edit
 ```
 
-`--no-publish` keeps the HTML report local. `--case` matches the `name` in `case.yaml` (such as `read-back-hedge-is-not-agreement`), not the folder name. Cases that grant Bash refuse to run while `~/.docker` holds a symlink (Docker Desktop on WSL puts one under `contexts`). Without it, the report is published to claude.ai. `interview-practice/experiments-settle-forks`, the `tdd-practice` cases and the three building `build` cases need Bash: add `--allow-tools Bash`.
+`--allow-tools Write Edit` grants what the cases' `allowed_tools` list: the runner withholds Write and Edit without it, and then a case that checks nothing was written passes for free. `--no-publish` keeps the HTML report local. `--case` matches the `name` in `case.yaml` (such as `read-back-hedge-is-not-agreement`), not the folder name. Cases that grant Bash refuse to run while `~/.docker` holds a symlink (Docker Desktop on WSL puts one under `contexts`). Without it, the report is published to claude.ai. `interview-practice/experiments-settle-forks`, the `tdd-practice` cases and the three building `build` cases need Bash: add it to the grant (`--allow-tools Bash Write Edit`).
 
 ## Run by hand in another tool (such as Antigravity)
 

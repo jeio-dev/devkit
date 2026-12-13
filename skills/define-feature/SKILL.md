@@ -76,10 +76,10 @@ Load `interview-practice` and `ddd-practice`; ddd-practice's questions share int
 
 When interview-practice ends with its four lists and Open questions is empty, show in one message:
 
-- the full intent.md, built from [intent-template.md](intent-template.md);
-- ddd-practice's proposed `GLOSSARY.md` and ADR changes, in full.
+- the full intent.md, built from [intent-template.md](intent-template.md), its sections in the template's order: Goal, Outcomes, Scope, Context, Decisions, Rules, Constraints, Terms, Assumptions, Manual steps, Done when;
+- ddd-practice's proposed `GLOSSARY.md` and ADR changes, in full. Every entry in Terms links to a glossary entry, so each settled term that the glossary lacks is a proposed addition; with no `GLOSSARY.md` yet, propose the new file.
 
-Ask for one approval. If the user asks for any edit, make it and show the whole thing again; an edit with "go ahead" still gets shown again. If open questions remain, keep interviewing: intent.md is never written with open questions.
+Ask for one approval. Only a yes to this message counts: "we're aligned", "wrap up" or "file it" said before the user has seen it is not approval. If the user asks for any edit, make it and show the whole thing again; an edit with "go ahead" still gets shown again. If open questions remain, keep interviewing: intent.md is never written with open questions.
 
 On an explicit yes:
 
