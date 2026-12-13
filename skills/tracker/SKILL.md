@@ -43,7 +43,7 @@ build records which issue a branch builds, so inspect, review-fix and close can 
 
 inspect and review-fix keep the fix loop's state as comments on that ticket (Comment), so a fresh session reads it back with Read. Locally a comment starts with the date; its first line after that is one of:
 
-- `inspect round <N>: pass` or `inspect round <N>: findings`, then the numbered findings. A new comment's N is the number of inspect comments since the last `review-fix: filed follow-ups`, plus one.
+- `inspect round <N>: pass` or `inspect round <N>: findings`, then the numbered findings under `### Spec` and `### Standards`, and any notes under `### Notes`. A new comment's N is the number of inspect comments since the last `review-fix: filed follow-ups`, plus one.
 - `review-fix round <N>: fixed <numbers>`, then what was not fixed or was filed as a follow-up, and why.
 - `review-fix: filed follow-ups`, the round 3 record: each finding and the follow-up it became. It ends the count.
 

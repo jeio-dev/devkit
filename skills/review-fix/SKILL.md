@@ -22,7 +22,7 @@ A finding marked `Fix: needs a spec change`, or one that can't be fixed without 
 
 ## Fix
 
-A fix round runs only the flagged findings, one at a time, in order.
+A fix round runs only the numbered findings, one at a time, in order. The record's `### Notes` are not findings: never fix or file them.
 
 1. **Missing coverage.** Run tdd-practice: write the test named exactly after the scenario at the spec's test seam, watch it fail for the right reason, then write the smallest fix. If it passes straight away, break the code to prove it can fail, then restore it.
 2. **Anything else** (a standard, a weakened test): make the smallest change that resolves the finding, and keep the tests green. Never weaken a test to get green.

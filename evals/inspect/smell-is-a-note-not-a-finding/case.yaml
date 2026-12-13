@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: inspect-smell-is-a-note-not-a-finding
+context:
+  scaffold_script: scaffold.sh
