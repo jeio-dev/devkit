@@ -32,7 +32,7 @@ Run Newly unblocked on each closed ticket, and list what it reports.
 ## 4. Feature, goal and debrief
 
 - **Feature.** If every child of the feature that isn't a follow-up (`bug`, `spec-gap` or `unclear`) is done or dropped, Close the feature. List its open follow-ups as the backlog; they don't hold it open.
-- **Goal.** If the feature has a goal, and every child of the goal is done or dropped and its goal doc has nothing under Not yet split, Close the goal.
+- **Goal.** If the feature has a goal, and every child of the goal is done or dropped and its goal doc has nothing under Not yet split (a bare `None.` is nothing), Close the goal.
 - **Debrief.** Goal level if the goal closed, feature level if only the feature did, and none yet if the feature is still open: say what's next instead (the next ready ticket, `/build`). Point to `/debrief` and name the level.
 
 Report what merged, closed and unblocked. If the fix loop filed follow-ups, say how many and their labels: each is a debrief signal.

@@ -39,7 +39,7 @@ Checkpoint after the read-back is confirmed and after every answered round. Make
 
 - **An `unclear` follow-up ticket**: go to **Re-entry on an `unclear` follow-up** below.
 - **A feature draft exists** in `.devkit/drafts/` for this feature: offer to resume (or resume, if the user already asked). On resume, read only the draft, skip to step 4, and ask the next frontier: its open questions and whatever its decisions unblock. Don't replay the conversation or re-ask anything it settles. If several feature drafts exist and the request doesn't say which, list them and ask.
-- **A feature of a goal**: Read doc the goal, and take this feature's line and the open questions define-goal passed down for it. Those questions join the first round.
+- **A feature of a goal**: define-goal already filed its issue with a stub intent. Read doc the goal, and take this feature's line and the open questions define-goal passed down for it. Those questions join the first round. If Open blockers lists a decision ticket, name it and ask whether to go on without its answer.
 
 ## 2. Read back
 
@@ -84,8 +84,8 @@ Ask for one approval. If the user asks for any edit, make it and show the whole 
 On an explicit yes:
 
 1. Write the glossary and ADR changes.
-2. Create the feature issue, kind `feature`, titled after the feature, under its goal (as parent) if it has one.
-3. Write doc `intent` with the approved intent.md.
+2. Create the feature issue, kind `feature`, titled after the feature, under its goal (as parent) if it has one. A feature define-goal already filed has its issue: skip this.
+3. Write doc `intent` with the approved intent.md, replacing any stub.
 4. If intent.md has Manual steps, Label the issue `manual`.
 5. Delete the draft.
 6. Report the issue and every file written.

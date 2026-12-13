@@ -47,6 +47,12 @@ inspect and review-fix keep the fix loop's state as comments on that ticket (Com
 
 A follow-up's body starts with `Found in: <ticket id> (<PR or branch>)`, then the finding.
 
+## Debrief records
+
+debrief keeps its record as a comment (Comment) on the feature, or on the goal at goal level, so the goal debrief reads the feature records back with Read. The first line after the date is `debrief: feature` or `debrief: goal`, then one numbered line per lesson, or `No lessons.`:
+
+`<n>. <the lesson>. Moment: <where it happened>. Route: <where it went, or none>. Status: <applied | not picked | recorded only>.`
+
 ## Manual steps
 
 An issue with steps only the user can do (create an account, an API key or a secret, click through a dashboard, check something by hand) gets the `manual` label, and its body lists those steps under `## Manual steps`. Decision issues don't get it: `goal:decision` already means the user decides.
