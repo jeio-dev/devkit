@@ -1,4 +1,4 @@
-<!-- devkit tracker template: local, version 2 -->
+<!-- devkit tracker template: local, version 3 -->
 # Tracker: local files
 
 Every issue is a Markdown file under `.devkit/`, one folder per goal and per feature:
@@ -62,6 +62,11 @@ Body: the issue's text, sections as the filing skill writes them.
 | Label | Edit `labels:`. |
 | Comment | Append under `## Comments`, starting with the date. |
 | Link PR | Set `pr:` to the branch. Local mode has no pull requests. |
+| Find PR | The branch: the `pr:` of the issue, or the current branch. It is never a draft. |
+| Check out | `git switch <branch>` |
+| Diff | `git diff <default_branch>...<branch>`, with `default_branch` from `.devkit/config.yml`. |
+| Draft, Ready | Nothing to do. An open `blocks-merge` follow-up alone keeps the branch from merging. |
+| Merge | `git switch <default_branch>`, then `git merge --no-ff <branch>`. Then Close each issue the branch builds, and commit those files by path. |
 | Close | Set `status: done`. |
 | Drop | Set `status: dropped` and add a comment saying why. |
 | Newly unblocked | After closing an issue: `grep -rl --include='*.md' 'blocked_by:' .devkit/`, keep the files whose `blocked_by` names it (by full id, or bare `NNN` in the same folder), then report each open one with no open blockers left. |

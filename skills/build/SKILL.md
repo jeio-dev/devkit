@@ -74,3 +74,5 @@ Make a table of every owned scenario and the test file and title that covers it.
 - Report the PR link.
 
 **Local.** Don't push and don't open a PR: Start already recorded the branch in `pr:`. Report the branch, the scenario table and any spec gaps.
+
+Either way, end by pointing the user to `/inspect` next.

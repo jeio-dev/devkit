@@ -1,6 +1,6 @@
 ---
 name: tracker
-description: Gives the commands for Devkit's tracker operations (create, read and write goal, intent and spec docs, set and read parent, children, block, next ready, list open, list in progress, status, label, link PR, close, drop) by reading the repo's .devkit/tracker.md, plus Devkit's issue kinds and labels. Loaded by Devkit workflow skills whenever they read or write goals, features, decisions, tickets, specs or follow-ups.
+description: Gives the commands for Devkit's tracker operations (create, read and write goal, intent and spec docs, set and read parent, children, block, next ready, list open, list in progress, status, label, comment, link PR, find, check out, diff, draft, ready and merge a PR, close, drop) by reading the repo's .devkit/tracker.md, plus Devkit's issue kinds and labels. Loaded by Devkit workflow skills whenever they read or write goals, features, decisions, tickets, specs or follow-ups.
 user-invocable: false
 ---
 
@@ -32,6 +32,20 @@ A goal has one doc, `goal`. A feature has two, `intent` and then `spec`. Read an
 ## Blocked by
 
 A blocked-by link means the blocked issue cannot be built or tested until the blocker is done. Link only real prerequisites: an issue that merely comes later stays unlinked, so it can be picked in any order. A follow-up that must land before a PR merges uses the `blocks-merge` label instead, not a link.
+
+## Work on a branch
+
+build records which issue a branch builds, so inspect, review-fix and close can find it again. On GitHub, it is the PR body's `Closes #<n>`; locally, it is the issue whose `pr:` holds the branch (List in progress, then Read each). That issue is the ticket, or the feature itself when the spec is one ticket. Its feature is its Parent, or the issue itself when it is a feature.
+
+## Review records
+
+inspect and review-fix keep the fix loop's state as comments on that ticket (Comment), so a fresh session reads it back with Read. Locally a comment starts with the date; its first line after that is one of:
+
+- `inspect round <N>: pass` or `inspect round <N>: findings`, then the numbered findings. A new comment's N is the number of inspect comments since the last `review-fix: filed follow-ups`, plus one.
+- `review-fix round <N>: fixed <numbers>`, then what was not fixed or was filed as a follow-up, and why.
+- `review-fix: filed follow-ups`, the round 3 record: each finding and the follow-up it became. It ends the count.
+
+A follow-up's body starts with `Found in: <ticket id> (<PR or branch>)`, then the finding.
 
 ## Manual steps
 

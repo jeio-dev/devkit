@@ -1,4 +1,4 @@
-<!-- devkit tracker template: github, version 2 -->
+<!-- devkit tracker template: github, version 3 -->
 # Tracker: GitHub Issues
 
 Issues live in `OWNER/NAME`. Pass `--repo OWNER/NAME` to every `gh issue` command, so a fork never files upstream. Needs gh 2.94 or later.
@@ -26,6 +26,12 @@ Issues live in `OWNER/NAME`. Pass `--repo OWNER/NAME` to every `gh issue` comman
 | Label | `gh issue edit <n> --repo OWNER/NAME --add-label <label>` or `--remove-label <label>` |
 | Comment | `gh issue comment <n> --repo OWNER/NAME --body-file <file>` |
 | Link PR | Put `Closes #<n>` in the PR body, one line per ticket. |
+| Find PR | `gh pr view <branch or n> --repo OWNER/NAME --json number,title,body,headRefName,isDraft,state` |
+| Check out | `gh pr checkout <n> --repo OWNER/NAME` |
+| Diff | `gh pr diff <n> --repo OWNER/NAME` |
+| Draft | `gh pr ready <n> --repo OWNER/NAME --undo` |
+| Ready | `gh pr ready <n> --repo OWNER/NAME` |
+| Merge | `gh pr merge <n> --repo OWNER/NAME --<method>`, where `<method>` is `github.merge_method` in `.devkit/config.yml` (`squash`, `merge` or `rebase`). Merging closes every issue the PR body lists with `Closes #<n>`. |
 | Close | Merging a PR with `Closes #<n>` closes it. Otherwise `gh issue comment <n> --repo OWNER/NAME --body "<why>"`, then `gh issue close <n> --repo OWNER/NAME`. |
 | Drop | `gh issue close <n> --repo OWNER/NAME --reason "not planned" --comment "<why>"` |
 | Newly unblocked | After closing `<n>`: `gh issue view <n> --repo OWNER/NAME --json blocking --jq '.blocking.nodes[] | select(.state=="OPEN") | .number'`, then report each whose open-blocker count is now 0. |
