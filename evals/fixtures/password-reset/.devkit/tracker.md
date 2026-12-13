@@ -1,4 +1,4 @@
-<!-- devkit tracker template: local, version 1 -->
+<!-- devkit tracker template: local, version 2 -->
 # Tracker: local files
 
 Every issue is a Markdown file under `.devkit/`, one folder per goal and per feature:
@@ -54,8 +54,10 @@ Body: the issue's text, sections as the filing skill writes them.
 | Set parent | Move the file or folder into the parent's folder with the next `NNN`, then update every `blocked_by` that names its old id. |
 | Block | Add the blocker's id to `blocked_by:`. |
 | Open blockers | The ids in `blocked_by` whose files are not `status: done` or `status: dropped`. |
+| Parent | Ticket: the feature folder above `tickets/`. Decision: the goal folder above `decisions/`. Feature under a goal: the goal's folder. |
 | Children | Goal: `decisions/*.md` and `NNN-*/intent.md` in its folder. Feature: `tickets/*.md`. |
 | List open | `grep -rl --include='*.md' '^status: open$' .devkit/`, then filter on `labels`. |
+| List in progress | `grep -rl --include='*.md' '^status: in-progress$' .devkit/` |
 | Start | Set `status: in-progress`. |
 | Label | Edit `labels:`. |
 | Comment | Append under `## Comments`, starting with the date. |

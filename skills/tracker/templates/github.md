@@ -1,4 +1,4 @@
-<!-- devkit tracker template: github, version 1 -->
+<!-- devkit tracker template: github, version 2 -->
 # Tracker: GitHub Issues
 
 Issues live in `OWNER/NAME`. Pass `--repo OWNER/NAME` to every `gh issue` command, so a fork never files upstream. Needs gh 2.94 or later.
@@ -18,8 +18,10 @@ Issues live in `OWNER/NAME`. Pass `--repo OWNER/NAME` to every `gh issue` comman
 | Set parent | `gh issue edit <parent> --repo OWNER/NAME --add-sub-issue <n>` |
 | Block | `gh issue edit <n> --repo OWNER/NAME --add-blocked-by <blocker>` |
 | Open blockers | `gh api repos/OWNER/NAME/issues/<n> --jq .issue_dependencies_summary.blocked_by` (0 means unblocked) |
+| Parent | `gh api repos/OWNER/NAME/issues/<n>/parent --jq .number` |
 | Children | `gh api --paginate repos/OWNER/NAME/issues/<parent>/sub_issues` |
 | List open | `gh issue list --repo OWNER/NAME --state open --label <label> --json number,title,labels` |
+| List in progress | `gh issue list --repo OWNER/NAME --state open --label in-progress --json number,title,labels` |
 | Start | `gh issue edit <n> --repo OWNER/NAME --add-label in-progress` |
 | Label | `gh issue edit <n> --repo OWNER/NAME --add-label <label>` or `--remove-label <label>` |
 | Comment | `gh issue comment <n> --repo OWNER/NAME --body-file <file>` |
@@ -35,13 +37,15 @@ Write multi-line bodies to a temp file and pass `--body-file`; don't inline them
 Docs live in issue bodies:
 
 - `goal`: the whole body of the goal issue.
-- `intent`: the `## Intent` section of the feature issue's body.
-- `spec`: the `## Spec` section of the feature issue's body, after Intent.
+- `intent`: the feature issue's body from the `## Intent` line up to the `## Spec` line, or to the end of the body if there is no Spec.
+- `spec`: the feature issue's body from the `## Spec` line to the end of the body.
+
+The doc's own headings inside those bounds are kept as written.
 
 | Operation | Command |
 |---|---|
-| Read doc | `gh issue view <n> --repo OWNER/NAME --json body --jq .body`, then take the doc's section. |
-| Write doc | Read the body, replace the doc's section (or add it, keeping Intent before Spec), write the whole body to a temp file, then `gh issue edit <n> --repo OWNER/NAME --body-file <file>`. Never drop the other section. |
+| Read doc | `gh issue view <n> --repo OWNER/NAME --json body --jq .body`, then take the text within the doc's bounds. |
+| Write doc | Read the body, replace the text within the doc's bounds (or add the section, keeping Intent before Spec), write the whole body to a temp file, then `gh issue edit <n> --repo OWNER/NAME --body-file <file>`. Never drop the other section. |
 
 ## Next ready
 

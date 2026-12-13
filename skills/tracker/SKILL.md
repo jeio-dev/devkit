@@ -1,6 +1,6 @@
 ---
 name: tracker
-description: Gives the commands for Devkit's tracker operations (create, read and write goal, intent and spec docs, set parent, block, next ready, status, label, link PR, close, drop) by reading the repo's .devkit/tracker.md, plus Devkit's issue kinds and labels. Loaded by Devkit workflow skills whenever they read or write goals, features, decisions, tickets, specs or follow-ups.
+description: Gives the commands for Devkit's tracker operations (create, read and write goal, intent and spec docs, set and read parent, children, block, next ready, list open, list in progress, status, label, link PR, close, drop) by reading the repo's .devkit/tracker.md, plus Devkit's issue kinds and labels. Loaded by Devkit workflow skills whenever they read or write goals, features, decisions, tickets, specs or follow-ups.
 user-invocable: false
 ---
 
@@ -49,7 +49,7 @@ Local issues use the same names in `labels:`. devkit-setup creates any of these 
 | `ticket` | Part of a feature, owning named scenarios |
 | `idea` | A backlog capture, not yet defined |
 | `bug` | Follow-up: the spec is right, the code is wrong; re-enters at build |
-| `spec-gap` | Follow-up: the spec misses a case or contradicts itself; re-enters at spec-out |
+| `spec-gap` | Follow-up: the spec misses a case or contradicts itself; re-enters at make-spec |
 | `unclear` | Follow-up: nobody can say what correct is yet; re-enters at define-feature |
 | `in-progress` | Being built |
 | `blocks-merge` | A follow-up that keeps its PR in draft until fixed |

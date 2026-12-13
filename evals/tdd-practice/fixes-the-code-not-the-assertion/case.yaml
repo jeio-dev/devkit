@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tdd-practice-fixes-the-code-not-the-assertion
+context:
+  scaffold_script: scaffold.sh

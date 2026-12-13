@@ -25,8 +25,10 @@ skills/interview-practice takes ideas from pstack:
   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
   SOFTWARE.
 
-skills/interview-practice is ported from the grilling skill, and
-skills/ddd-practice from the domain-modeling skill, in Matt Pocock's skills:
+skills/interview-practice is ported from the grilling skill,
+skills/ddd-practice from the domain-modeling skill, skills/tdd-practice from
+the tdd skill, and skills/sdd-practice adapts ideas from the to-spec skill,
+in Matt Pocock's skills:
 
   MIT License
 

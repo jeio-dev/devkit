@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tdd-practice-red-before-green-named-after-scenario
+context:
+  scaffold_script: scaffold.sh

@@ -15,6 +15,7 @@ Gather these without asking:
 - **Existing install.** If `.devkit/config.yml` exists, this is a re-run. Show its contents and ask whether to keep the tracker or switch. Either way, carry on through every step below: a re-run fills in whatever is missing or outdated. When switching, say that existing tickets stay where they are: setup does not move them between trackers.
 - **Remote.** `git remote -v`: does any remote point at github.com?
 - **Test command.** Find it in the project's own files: `package.json` scripts (use the package manager its lockfile names), `Makefile`, `pyproject.toml`, `Cargo.toml`, `go.mod` and the like. npm's placeholder `echo "Error: no test specified" && exit 1` counts as none. If there is none, stop and say so: build and review-fix work test-first and cannot run without one. The user can add a test runner, or give the command, and re-run.
+- **Install command.** The one the same lockfile implies (`npm ci` for `package-lock.json`), if there is one. build runs it when tests fail for missing dependencies.
 - **Default branch.** With a remote, `git symbolic-ref --short refs/remotes/origin/HEAD` (drop the `origin/`); otherwise `git branch --show-current`. For GitHub, step 3 reads it from GitHub instead.
 - **Instructions file.** Which of `CLAUDE.md`, `AGENTS.md` and `CLAUDE.local.md` exist at the repo root.
 - **Drafts ignored.** Whether `.gitignore` at the repo root already lists `.devkit/drafts/`.
@@ -33,7 +34,7 @@ Send one message the user can accept in a word, or correct line by line:
   - Neither exists: ask which to create; don't pick for them.
 - **Drafts folder**: add `.devkit/drafts/` to `.gitignore` (creating it if missing), so interview drafts stay out of commits. Say if it's already there.
 - **Permission allowlist**, recommended: add these rules to `.claude/settings.json` so Devkit skills don't stop for prompts mid-run. List them in the message.
-  - Always: `Bash(git status:*)`, `Bash(git diff:*)`, `Bash(git log:*)`, `Bash(git switch:*)`, `Bash(git add:*)`, `Bash(git commit:*)`, and `Bash(<test command>:*)`.
+  - Always: `Bash(git status:*)`, `Bash(git diff:*)`, `Bash(git log:*)`, `Bash(git switch:*)`, `Bash(git add:*)`, `Bash(git commit:*)`, `Bash(<test command>:*)`, and `Bash(<install command>:*)` if there is one.
   - GitHub: also `Bash(git push:*)`, `Bash(gh issue:*)`, `Bash(gh pr:*)`, `Bash(gh api:*)`.
 
 Ask nothing else. Labels, folders and file formats are fixed.
