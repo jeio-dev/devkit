@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: define-goal-rerun-after-a-decision-is-settled
+context:
+  scaffold_script: scaffold.sh

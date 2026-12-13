@@ -6,7 +6,7 @@ Each case is a folder with `prompt.md` (the user's message, plus run limits in t
 - `interview-practice/`: cases for `interview-practice`, reached through define-feature.
 - `ddd-practice/`: cases for `ddd-practice`, reached through define-feature.
 - `define-feature/`: cases for `define-feature`. `resume-from-draft` and `reentry-on-unclear` also add files to the fixture in their `scaffold.sh`.
-- `define-goal/`: cases for `define-goal`.
+- `define-goal/`: cases for `define-goal`. `settles-split-questions-first` and `decision-ticket-for-own-session` carry the interview so far in the prompt. `resume-from-goal-draft`, `approved-goal-is-filed` and `rerun-after-a-decision-is-settled` add a goal draft or a filed goal (with a pending billing decision) to the fixture in their `scaffold.sh`.
 - `make-spec/`: cases for `make-spec`. Except `no-intent-points-to-define-feature`, each `scaffold.sh` adds a filed password-reset feature with `fixtures/add-password-reset-feature.sh`.
 - `sdd-practice/`: cases for `sdd-practice`, reached through make-spec.
 - `bdd-practice/`: cases for `bdd-practice`, reached through make-spec.
@@ -16,6 +16,7 @@ Each case is a folder with `prompt.md` (the user's message, plus run limits in t
 - `inspect/`: cases for `inspect`. Each `scaffold.sh` builds a git repo with the feature built on its branch (`--built`), which stays checked out, so every case needs `--allow-tools Bash` and network for `npm ci`.
 - `review-fix/`: cases for `review-fix`. They start from a built branch with inspect's comments already on the feature (`--history`). Cases that fix code need `--allow-tools Bash` and network for `npm ci`.
 - `close/`: cases for `close`. They start from a built branch in local mode, so a merge is a local `git merge` on `main`. All need `--allow-tools Bash`.
+- `debrief/`: cases for `debrief`. The feature cases start from ticket 001 merged on `main` after three inspect rounds on one finding, with follow-up 003 open (`--history round-3-filed-non-blocking`); `goal-promotes-repeats-and-prunes` builds a closed goal with `debrief: feature` records and an `AGENTS.md` with stale lines, and `nothing-went-wrong` merges a clean feature. All need `--allow-tools Bash` for `git log`.
 - `tdd-practice/`: cases for `tdd-practice`, reached through build. All need `--allow-tools Bash`. `fixes-the-code-not-the-assertion` starts from earlier unfinished work on branch `password-reset`.
 - `devkit-setup/`: cases for `devkit-setup`. These don't use the fixture: each case's `scaffold.sh` builds a small git repo in the state the case needs, so run them with `--scaffold --allow-tools Bash Write Edit`.
 
@@ -33,7 +34,7 @@ Every case outside `devkit-setup/` runs inside a copy of `fixtures/password-rese
 - Passwords are hashed with bcryptjs at cost 10 (`src/auth/password.ts`). `npm run bench:login -- --cost N` times the check.
 - Devkit is installed with the local tracker: `.devkit/config.yml`, `.devkit/tracker.md`, a Devkit block in `AGENTS.md`, and `.devkit/drafts/` in `.gitignore`. No feature is filed yet.
 
-`fixtures/add-password-reset-feature.sh` adds a filed local password-reset feature on top of the copy: its intent.md, and on request the glossary, a spec, tickets, two in-progress features, a git repo, a goal around the feature, Manual steps, a tenth scenario and `CODING_STANDARDS.md`. With `--built` it also leaves the feature built as build would: started on `main`, with its code and tests on its branch, and with `--history` the inspect and review-fix comments of earlier rounds. Its header lists the options. Every sdd-practice, bdd-practice, build, tdd-practice, make-tickets, spec-out, inspect, review-fix and close case uses it, and so does every make-spec case except `no-intent-points-to-define-feature`, so they share one intent and one spec.
+`fixtures/add-password-reset-feature.sh` adds a filed local password-reset feature on top of the copy: its intent.md, and on request the glossary, a spec, tickets, two in-progress features, a git repo, a goal around the feature, Manual steps, a tenth scenario and `CODING_STANDARDS.md`. With `--built` it also leaves the feature built as build would: started on `main`, with its code and tests on its branch, and with `--history` the inspect and review-fix comments of earlier rounds. Its header lists the options. Every sdd-practice, bdd-practice, build, tdd-practice, make-tickets, spec-out, inspect, review-fix, close and feature-level debrief case uses it, and so does every make-spec case except `no-intent-points-to-define-feature`, so they share one intent and one spec.
 
 Change the fixture only together with the cases that depend on it. Run `npm install` in it before the first run.
 

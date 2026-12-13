@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: define-goal-decision-ticket-for-own-session
+context:
+  scaffold_script: scaffold.sh
