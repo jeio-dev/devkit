@@ -1,11 +1,11 @@
 # Evals
 
-Each case is a folder with `prompt.md` (the user's message, plus run limits in the frontmatter) and `graders/criteria.md` (what a passing reply does). This is the layout `claude plugin eval` reads.
+Each case is a folder with `prompt.md` (the user's message, plus run limits in the frontmatter) and `graders/criteria.md` (what a passing reply does). Cases that run in the fixture also have a `case.yaml`, which names the case and its `scaffold.sh`. This is the layout `claude plugin eval` reads.
 
 - `read-back/`: cases for `read-back`, reached through define-feature.
 - `interview-practice/`: cases for `interview-practice`, reached through define-feature.
 - `ddd-practice/`: cases for `ddd-practice`, reached through define-feature.
-- `define-feature/`: cases for `define-feature`. `resume-from-draft` and `reentry-on-unclear` add files to the fixture with a `scaffold.sh`, so run them with `--scaffold`.
+- `define-feature/`: cases for `define-feature`. `resume-from-draft` and `reentry-on-unclear` also add files to the fixture in their `scaffold.sh`.
 - `define-goal/`: cases for `define-goal`.
 - `devkit-setup/`: cases for `devkit-setup`. These don't use the fixture: each case's `scaffold.sh` builds a small git repo in the state the case needs, so run them with `--scaffold --allow-tools Bash Write Edit`.
 
@@ -15,7 +15,7 @@ The runner sends one user message per case. An interview runs over several turns
 
 ## Fixture
 
-Most cases run inside `fixtures/password-reset/`, a small sample app shared by every Devkit skill's evals. It has email and password sign-up and sign-in, and no password reset. Cases rely on these facts about it:
+Every case outside `devkit-setup/` runs inside a copy of `fixtures/password-reset/`, a small sample app shared by every Devkit skill's evals. It has email and password sign-up and sign-in, and no password reset. Cases rely on these facts about it:
 
 - Tests use vitest with in-memory stores: `npm test`.
 - Mail goes through `src/mail/send.ts`.
@@ -27,17 +27,17 @@ Change the fixture only together with the cases that depend on it. Run `npm inst
 
 Move the fixture's `node_modules` out of `evals/` before any run: the runner refuses every case while it is there, because npm's hard-linked `.bin` files count as one file reachable by two names.
 
-Copy the fixture outside this repo for each run. Run in place, it would also load Devkit's own `CLAUDE.md` and `AGENTS.md` from the folders above it, and that would skew the results. Wiring that copy into `claude plugin eval` is still to do.
+Each case's `scaffold.sh` first runs `fixtures/use-password-reset.sh`, which copies the fixture, without `node_modules`, into the run's working directory. The runner starts every case in an empty temporary directory, so without the copy the skills find no `.devkit/` and stop. Because of this, every run needs `--scaffold`. The copy has no `node_modules`, so a case that runs `npm test` or the bench (`interview-practice/experiments-settle-forks`) still has to install them.
 
 ## Run in Claude Code
 
 Devkit targets Claude Code, so this is the run that counts. Run each case on Haiku, Sonnet and Opus. The runner also runs every case without the skill, as a baseline, and reports the difference.
 
 ```bash
-claude plugin eval <path-to-devkit> --eval-dir evals --model haiku --no-publish
+claude plugin eval <path-to-devkit> --eval-dir evals --model haiku --scaffold --no-publish
 ```
 
-`--no-publish` keeps the HTML report local. Cases that grant Bash refuse to run while `~/.docker` holds a symlink (Docker Desktop on WSL puts one under `contexts`). Without it, the report is published to claude.ai. `interview-practice/experiments-settle-forks` needs Bash: add `--allow-tools Bash`.
+`--no-publish` keeps the HTML report local. `--case` matches the `name` in `case.yaml` (such as `read-back-hedge-is-not-agreement`), not the folder name. Cases that grant Bash refuse to run while `~/.docker` holds a symlink (Docker Desktop on WSL puts one under `contexts`). Without it, the report is published to claude.ai. `interview-practice/experiments-settle-forks` needs Bash: add `--allow-tools Bash`.
 
 ## Run by hand in another tool (such as Antigravity)
 

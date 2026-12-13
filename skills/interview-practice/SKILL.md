@@ -18,7 +18,7 @@ The **frontier** is every decision whose prerequisites are already settled: the 
 
 - A question whose answer depends on another question still open in this round belongs to a later round.
 - Number questions on from the last round (Q1–Q3, then Q4…).
-- Give each a recommended answer, and word the question so "yes" accepts it. A bare "yes" to the round accepts every recommendation.
+- Give each a recommended answer on its ➡️ line. "Yes" to a question accepts its ➡️ answer, and a bare "yes" to the round accepts every one.
 - Give each one line on what its answer changes in the build: a column, a check, a page, a test.
 - Questions from other practices the caller loaded, such as ddd-practice's questions about meaning and naming, go in the same rounds under the same frontier rule.
 
