@@ -10,9 +10,9 @@ Uses Example Mapping and Cucumber's guidance on writing Gherkin. This skill writ
 
 ## Example mapping
 
-Take each Rule in intent.md and find 2 or 3 concrete examples for it. Include its error and edge cases, taken from the edge cases under the Rule, not only the happy path. Write each as a draft scenario name, unique and in glossary terms.
+Take each Rule in intent.md and write one concrete example per case intent.md gives for it: its happy path, plus each error and edge case it lists. A case intent.md doesn't settle is a question, not an example. Write each example as a draft scenario name, unique and in glossary terms.
 
-An example that intent.md doesn't settle is a question nobody has answered (a red card). Never guess it. Number each such question, give it a recommended answer and one line on what the answer changes in the spec, and mark the examples that wait on it ("waits on Q1"). Don't ask what intent.md or the repo already settles, or the wording of a message or email: decide it.
+An example that intent.md doesn't settle is a question nobody has answered (a red card). Never guess it. Number each such question, give it a recommended answer and one line on what the answer changes in the spec, and mark the examples that wait on it ("waits on Q1"). Don't ask what intent.md already settles. The repo settles facts (what exists, what the code does now), never what new behaviour should do. Don't ask the wording of a message or email either: decide it.
 
 A question about what a word means (is a cancelled link an expired one?) is a DDD question: make-spec loads ddd-practice for it.
 

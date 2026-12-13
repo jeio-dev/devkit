@@ -186,7 +186,7 @@ if $spec; then
     cat <<'EOF'
 ## Test seam
 
-The auth service's public functions: sign-up, sign-in and the new reset functions.
+The auth service's public functions: sign-up, sign-in and the new reset functions. They are what the existing sign-up and sign-in tests call, and the highest seam the app has.
 
 ## Scenarios
 
@@ -263,11 +263,8 @@ EOF
 
 ## Resolved
 
-- Does an unknown email get an error? No: it gets the same "check your inbox" reply, and no email is sent. (Settled in intent.md, Decisions.)
+None.
 EOF
-    if ! $small; then
-      echo '- Does a cancelled link show the same page as a used or expired one? Yes. (Settled in intent.md, Rules.)'
-    fi
   } > "$feature/spec.md"
 fi
 

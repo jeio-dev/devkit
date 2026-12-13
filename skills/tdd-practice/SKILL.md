@@ -36,7 +36,7 @@ A test that passes the first time it runs is suspect. Break the code it checks (
 
 ## Two levels
 
-- **Acceptance test**: each scenario gets exactly one, at the test seam the caller names. The seam is already agreed: don't ask the user to confirm it. The test's title is the scenario's name, exactly, so inspect can match them; group it under the spec's Rule if the framework nests. The test follows the scenario: Given sets up through the seam, When calls it, Then checks what the scenario says.
+- **Acceptance test**: each scenario gets exactly one, at the test seam the caller names. The seam is already agreed: don't ask the user to confirm it. The test's title is the scenario's name, exactly, so build's scenario-to-test table can match them; group it under the spec's Rule if the framework nests. The test follows the scenario: Given sets up through the seam, When calls it, Then checks what the scenario says.
 - **Unit tests** sit beneath it. When a scenario needs more than one small step, run the same loop on the pieces and on the edge cases from the list. They are working scaffolding: keep those that pin an edge case, and delete one only on green, when another test covers its behaviour.
 
 The scenario's acceptance test stays red while its inner cycles run: it is the one test allowed to be red, and every other test stays green.

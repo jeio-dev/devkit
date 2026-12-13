@@ -26,8 +26,10 @@ Feature: <the feature's title>
 
 ## Resolved
 
-- <a question raised while mapping>? <the answer, and where it came from: the user, or "settled in intent.md, Rules">.
+- <a question asked in the mapping round>? <the user's answer>.
 - <a gap the user handed over>? <the answer>. Decided by Claude at the user's request.
 ````
 
-One `Rule:` block for each of intent.md's Rules, with the Rule's edge cases as scenarios under it. A scenario that traces to an outcome or done-when line instead goes under a `Rule:` worded as that line. Scenario-writing rules are in bdd-practice.
+One `Rule:` block for each of intent.md's Rules. Each scenario goes under the Rule it exercises, with the Rule's edge cases as scenarios under it. A scenario that traces only to an Outcome or Done-when line and fits no Rule is a question for the user, not a new `Rule:` block. Scenario-writing rules are in bdd-practice.
+
+Resolved lists only the questions asked in the mapping round or handed to Claude, never facts intent.md already settles.

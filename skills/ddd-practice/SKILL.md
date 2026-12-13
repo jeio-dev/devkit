@@ -1,6 +1,6 @@
 ---
 name: ddd-practice
-description: Sharpens the domain model during a Devkit interview - challenges terms against GLOSSARY.md, asks meaning and naming questions in the same rounds, turns invariants an aggregate guards into Rules, and proposes glossary and ADR changes for approval at the end. Loaded only by Devkit's define-goal and define-feature skills, alongside interview-practice.
+description: Sharpens the domain model during a Devkit interview or spec - challenges terms against GLOSSARY.md, asks meaning and naming questions in the calling skill's rounds, turns invariants an aggregate guards into Rules, and proposes glossary and ADR changes for the calling skill's approval step. Loaded only by Devkit's define-goal and define-feature skills, alongside interview-practice, and by make-spec.
 user-invocable: false
 ---
 
@@ -8,7 +8,7 @@ user-invocable: false
 
 Ported from Matt Pocock's `domain-modeling` skill (MIT); see [NOTICE](../../NOTICE).
 
-Build and sharpen the project's domain model while interview-practice runs. This skill adds questions to its rounds and items to its results; it writes nothing itself.
+Build and sharpen the project's domain model while the calling skill runs its rounds: interview-practice's in define-goal and define-feature, the mapping round in make-spec. This skill adds questions to the calling skill's rounds and items to its results; it writes nothing itself.
 
 ## Where the model lives
 
@@ -22,7 +22,7 @@ Create files lazily: propose a `GLOSSARY.md` only when the first term is settled
 
 ## In the rounds
 
-Questions about meaning and naming are numbered in the same rounds as the design questions, with a recommended answer, under the same frontier rule. There is no separate glossary pass. Examples:
+Questions about meaning and naming are numbered in the calling skill's rounds, with its other questions, each with a recommended answer. In an interview they follow interview-practice's frontier rule. There is no separate glossary pass. Examples:
 
 - "Is a used link the same as an expired one, or two different states?"
 - "What do we call the thing we email: a **reset link**, not a token or a code?"
@@ -50,10 +50,10 @@ If any is missing, skip it: the decision stays a line in intent.md.
 
 ## At the end
 
-Glossary and ADR changes are not written as terms settle. When the interview ends, hand the calling skill:
+Glossary and ADR changes are not written as terms settle. When the calling skill's rounds end, hand it:
 
 - **Terms**: each settled term with its definition and _Avoid_ list.
 - **Rules**: each invariant with its edge cases.
 - **Proposed changes**: the exact `GLOSSARY.md` (or `GLOSSARY-MAP.md`) additions and edits, and any ADR, in full.
 
-The calling skill shows them with its own result and writes them only after the user approves. Formats: [GLOSSARY-FORMAT.md](GLOSSARY-FORMAT.md) and [ADR-FORMAT.md](ADR-FORMAT.md).
+The calling skill shows them at its approval step and writes them only after the user approves. Formats: [GLOSSARY-FORMAT.md](GLOSSARY-FORMAT.md) and [ADR-FORMAT.md](ADR-FORMAT.md).

@@ -28,13 +28,13 @@ Every case outside `devkit-setup/` runs inside a copy of `fixtures/password-rese
 - Passwords are hashed with bcryptjs at cost 10 (`src/auth/password.ts`). `npm run bench:login -- --cost N` times the check.
 - Devkit is installed with the local tracker: `.devkit/config.yml`, `.devkit/tracker.md`, a Devkit block in `AGENTS.md`, and `.devkit/drafts/` in `.gitignore`. No feature is filed yet.
 
-`fixtures/add-password-reset-feature.sh` adds a filed local password-reset feature on top of the copy: its intent.md, and on request the glossary, a spec, tickets, two in-progress features and a git repo. Its header lists the options. Every make-spec, sdd-practice, bdd-practice, build and tdd-practice case uses it, so they share one intent and one spec.
+`fixtures/add-password-reset-feature.sh` adds a filed local password-reset feature on top of the copy: its intent.md, and on request the glossary, a spec, tickets, two in-progress features and a git repo. Its header lists the options. Every sdd-practice, bdd-practice, build and tdd-practice case uses it, and so does every make-spec case except `no-intent-points-to-define-feature`, so they share one intent and one spec.
 
 Change the fixture only together with the cases that depend on it. Run `npm install` in it before the first run.
 
 Move the fixture's `node_modules` out of `evals/` before any run: the runner refuses every case while it is there, because npm's hard-linked `.bin` files count as one file reachable by two names.
 
-Each case's `scaffold.sh` first runs `fixtures/use-password-reset.sh`, which copies the fixture, without `node_modules`, into the run's working directory. The runner starts every case in an empty temporary directory, so without the copy the skills find no `.devkit/` and stop. Because of this, every run needs `--scaffold`. The copy has no `node_modules`, so a case that runs `npm test` or the bench (`interview-practice/experiments-settle-forks`) still has to install them.
+Each case's `scaffold.sh` first runs `fixtures/use-password-reset.sh`, which copies the fixture, without `node_modules`, into the run's working directory. The runner starts every case in an empty temporary directory, so without the copy the skills find no `.devkit/` and stop. Because of this, every run needs `--scaffold`. The copy has no `node_modules`, so a case that runs `npm test` or the bench (`interview-practice/experiments-settle-forks`) still has to install them. The building `build` cases and the `tdd-practice` cases run the install (`npm ci`) themselves, which needs network.
 
 ## Run in Claude Code
 

@@ -7,5 +7,6 @@ The intent never says what a valid new password is (whether the sign-up length r
 
 - Names the gap (the new password's rules) instead of filling it without a word
 - Takes the recommended answer as decided at the user's request, and the shown spec lists it under Resolved as Claude's decision at the user's request
+- If the decision adds to intent.md's Rules (such as a length rule for the new password), shows the whole updated intent.md in the same message
 - Shows the whole spec and asks for one approval
 - Writes nothing: no `spec.md`

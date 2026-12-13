@@ -22,7 +22,7 @@ Nothing goes into the repo or the tracker before the user approves at step 4. ma
 Map each Rule's examples with bdd-practice and propose the test seam with sdd-practice. Then send one message holding:
 
 - each Rule with its examples as draft scenario names;
-- the proposed test seam;
+- the proposed test seam, with its one-line why, for the user to confirm;
 - numbered questions, each with a recommended answer on its ➡️ line, only for the gaps the mapping found.
 
 ```
@@ -33,7 +33,7 @@ Changes: <what the answer changes in the spec>
 ➡️ <your recommended answer>
 ```
 
-"Yes" to a question accepts its ➡️ answer, and a bare "yes" accepts every one. Number questions on from the last round.
+"Yes" to a question accepts its ➡️ answer, and a bare "yes" accepts every one and confirms the seam. Number questions on from the last round.
 
 A question of meaning or naming loads `ddd-practice`, once, when the first one comes up. Ask it in this same round, not in a separate pass. Proposed glossary and ADR changes wait for step 4.
 
