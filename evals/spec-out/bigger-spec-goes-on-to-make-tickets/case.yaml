@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: spec-out-bigger-spec-goes-on-to-make-tickets
+context:
+  scaffold_script: scaffold.sh

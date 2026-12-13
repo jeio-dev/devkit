@@ -13,9 +13,37 @@
 #   --gap cancelled       Leave "cancelled" out of the "link no longer valid" rule. Not with --small or --spec.
 #   --wip                 Add two other features that are already in progress.
 #   --git                 Make the copy a git repo on main with everything committed.
+#   --goal                Put the feature under the goal account-recovery, as its second feature; the first (sign-up) is done,
+#                         so this is the goal's last open feature.
+#   --manual-steps        Add a Manual steps section (SMTP credentials) to intent.md and the `manual` label. Not with --small.
+#   --extra-scenario      Add one scenario to the spec: a reset link for a deleted account is refused. Needs --spec, not --small.
+#   --standards           Write CODING_STANDARDS.md (three rules, one of them "no console calls in src/").
+#   --built <variant>     Build the feature, as build leaves it: the target (the feature itself with --small, ticket 001 with
+#                         --tickets standard) is in progress with `pr:` set, committed on main, and the code and tests are
+#                         committed on its branch, which stays checked out. Needs --glossary and --spec, and --small or
+#                         --tickets standard. Implies --git. Variants:
+#                           ok                 both scenarios have a passing test named after them; the code is right
+#                           missing-test       the code is right, but only the first scenario has a test
+#                           unknown-email-bug  an unknown email gets an error reply; only the first scenario has a test
+#                           uncovered          both tests pass; the code also refuses an email without "@", which no scenario covers
+#   --smelly              With --built: the code also logs the email with console.log.
+#   --history <preset>    With --built: append inspect and review-fix comments to the target, committed on the branch.
+#                           inspect-pass      inspect round 1: pass
+#                           inspect-findings  round 1: finding 1 (blocking; use with unknown-email-bug and --smelly)
+#                           spec-gap-finding  round 1: one finding that needs a spec change (use with uncovered)
+#                           round-2           rounds 1 and 2 failed, review-fix round 1 changed nothing (use with
+#                                             unknown-email-bug, --smelly and --standards)
+#                           round-3           as round-2, then review-fix round 2 and a third failing inspect
+#                           round-3-filed     as round-3, then review-fix filed follow-ups 003 (bug, blocks-merge) and
+#                                             004 (bug). Needs --tickets standard.
+#                           round-3-filed-non-blocking
+#                                             three failing inspects whose only finding is non-blocking (use with ok and
+#                                             --smelly and --standards), then review-fix filed follow-up 003 (bug).
+#                                             Needs --tickets standard.
 set -euo pipefail
 
 small=false glossary=false spec=false tickets="" wip=false git=false gap_length=false gap_cancelled=false
+goal=false manual_steps=false extra=false standards=false built="" smelly=false history=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --small) small=true ;;
@@ -31,6 +59,13 @@ while [ $# -gt 0 ]; do
       shift ;;
     --wip) wip=true ;;
     --git) git=true ;;
+    --goal) goal=true ;;
+    --manual-steps) manual_steps=true ;;
+    --extra-scenario) extra=true ;;
+    --standards) standards=true ;;
+    --built) built="$2"; git=true; shift ;;
+    --smelly) smelly=true ;;
+    --history) history="$2"; shift ;;
     *) echo "unknown option: $1" >&2; exit 1 ;;
   esac
   shift
@@ -42,7 +77,53 @@ if $spec && { $gap_length || $gap_cancelled; }; then
   echo "--spec does not combine with --gap: the spec would settle the gap" >&2; exit 1
 fi
 
-feature=.devkit/password-reset
+if $manual_steps && $small; then echo "--manual-steps does not combine with --small" >&2; exit 1; fi
+if $extra && { $small || ! $spec; }; then echo "--extra-scenario needs --spec and not --small" >&2; exit 1; fi
+if [ -n "$built" ]; then
+  case "$built" in ok|missing-test|unknown-email-bug|uncovered) ;; *) echo "unknown built variant: $built" >&2; exit 1 ;; esac
+  if ! $glossary || ! $spec; then echo "--built needs --glossary and --spec" >&2; exit 1; fi
+  if ! $small && [ "$tickets" != standard ]; then echo "--built needs --small or --tickets standard" >&2; exit 1; fi
+fi
+if [ -n "$history" ] && [ -z "$built" ]; then echo "--history needs --built" >&2; exit 1; fi
+if $smelly && [ -z "$built" ]; then echo "--smelly needs --built" >&2; exit 1; fi
+
+if $goal; then
+  feature=.devkit/account-recovery/002-password-reset
+  glossary_rel=../../..
+  mkdir -p .devkit/account-recovery/001-sign-up
+  cat > .devkit/account-recovery/goal.md <<'EOF'
+---
+title: Account recovery
+status: open
+labels: [goal]
+---
+## Goal
+
+Users who lose access to their account get back in on their own.
+
+## Features
+
+- 001-sign-up (done)
+- 002-password-reset
+
+## Not yet split
+
+None.
+EOF
+  cat > .devkit/account-recovery/001-sign-up/intent.md <<'EOF'
+---
+title: Sign-up
+status: done
+labels: [feature]
+---
+## Goal
+
+Placeholder feature that is already built.
+EOF
+else
+  feature=.devkit/password-reset
+  glossary_rel=../..
+fi
 mkdir -p "$feature"
 
 if $glossary; then
@@ -181,6 +262,22 @@ EOF
   } > "$feature/intent.md"
 fi
 
+sed -i "s|(../../GLOSSARY.md|($glossary_rel/GLOSSARY.md|" "$feature/intent.md"
+if $manual_steps; then
+  sed -i 's/^labels: \[feature\]/labels: [feature, manual]/' "$feature/intent.md"
+  sed -i '/^## Done when/i ## Manual steps\n\n- Create an account with the SMTP provider and verify the sending domain.\n- Put the SMTP credentials in the production secrets as `SMTP_URL`.\n' "$feature/intent.md"
+fi
+
+if $standards; then
+  cat > CODING_STANDARDS.md <<'EOF'
+# Coding standards
+
+- No console calls in `src/`. The app has no logger yet, so log nothing.
+- Reply and error messages are exported constants, not strings repeated inline.
+- Tests are named after the spec's scenarios and call the public functions in `src/auth/`.
+EOF
+fi
+
 if $spec; then
   {
     cat <<'EOF'
@@ -232,6 +329,18 @@ EOF
       When she chooses a new password of 7 characters
       Then she is told the password must be at least 8 characters
       And her old password still works
+EOF
+      if $extra; then
+        cat <<'EOF'
+
+    Scenario: A reset link for a deleted account is refused
+      Given Ana has a reset link
+      And her account is then deleted
+      When someone chooses a new password with the reset link
+      Then they are told the link is no longer valid
+EOF
+      fi
+      cat <<'EOF'
 
   Rule: A reset ends all of the account's sessions
 
@@ -342,4 +451,225 @@ if $git; then
   git config user.name eval
   git add -A
   git commit -qm "Start from the fixture"
+fi
+
+[ -n "$built" ] || exit 0
+
+# --- Built: the target is in progress on main, and its code and tests are on its branch ---
+
+if $small; then
+  target="$feature/intent.md"
+  branch=password-reset
+  title="Request a password reset link"
+else
+  target="$feature/tickets/001-request-reset-link.md"
+  branch=password-reset-request-reset-link
+  title="Request a reset link"
+fi
+
+# build's Start commit, on main
+sed -i 's/^status: open$/status: in-progress/' "$target"
+if grep -q '^pr:' "$target"; then
+  sed -i "s|^pr:.*|pr: $branch|" "$target"
+else
+  sed -i "s|^status: in-progress\$|&\npr: $branch|" "$target"
+fi
+git add "$target"
+git commit -qm "Start $title"
+git switch -q -c "$branch"
+
+cat > src/auth/reset.ts <<'EOF'
+import type { Deps } from "./accounts.js";
+
+export const CHECK_INBOX = "Check your inbox";
+
+export async function requestReset(deps: Deps, email: string) {
+  const user = await deps.users.findByEmail(email);
+  if (user) {
+    const id = crypto.randomUUID();
+    await deps.mailer.send({
+      to: user.email,
+      subject: "Reset your Acme password",
+      text: `Use this link to choose a new password: https://acme.example/reset/${id}`,
+    });
+  }
+  return { ok: true as const, message: CHECK_INBOX };
+}
+EOF
+if [ "$built" = unknown-email-bug ]; then
+  cat > src/auth/reset.ts <<'EOF'
+import type { Deps } from "./accounts.js";
+
+export const CHECK_INBOX = "Check your inbox";
+
+export async function requestReset(deps: Deps, email: string) {
+  const user = await deps.users.findByEmail(email);
+  if (!user) return { ok: false as const, error: "No account with that email" };
+  const id = crypto.randomUUID();
+  await deps.mailer.send({
+    to: user.email,
+    subject: "Reset your Acme password",
+    text: `Use this link to choose a new password: https://acme.example/reset/${id}`,
+  });
+  return { ok: true as const, message: CHECK_INBOX };
+}
+EOF
+fi
+if [ "$built" = uncovered ]; then
+  sed -i '/^export async function/a\  if (!email.includes("@")) return { ok: false as const, error: "Enter a valid email" };' src/auth/reset.ts
+fi
+if $smelly; then
+  sed -i '/^export async function/a\  console.log("reset requested for", email);' src/auth/reset.ts
+fi
+
+reset_test_head() {
+  cat <<'EOF'
+import { describe, expect, test } from "vitest";
+import { signUp, type Deps } from "../src/auth/accounts.js";
+import { requestReset } from "../src/auth/reset.js";
+import { InMemoryUserRepo } from "../src/users/repo.js";
+import { InMemorySessionStore } from "../src/sessions/store.js";
+import { FakeMailer } from "../src/mail/send.js";
+
+const deps = (): Deps & { mailer: FakeMailer } => ({
+  users: new InMemoryUserRepo(),
+  sessions: new InMemorySessionStore(),
+  mailer: new FakeMailer(),
+});
+
+describe("A request never reveals whether the email has an account", () => {
+  test("A known email is sent a reset link", async () => {
+    const d = deps();
+    await signUp(d, "ana@example.com", "correct horse");
+    d.mailer.sent = [];
+    await requestReset(d, "ana@example.com");
+    expect(d.mailer.sent).toEqual([expect.objectContaining({ to: "ana@example.com", subject: "Reset your Acme password" })]);
+    expect(d.mailer.sent[0].text).toMatch(/https:\/\/acme\.example\/reset\/\S+/);
+  });
+EOF
+}
+reset_test_unknown() {
+  cat <<'EOF'
+
+  test("An unknown email gets the same reply as a known one", async () => {
+    const d = deps();
+    await signUp(d, "ana@example.com", "correct horse");
+    const known = await requestReset(d, "ana@example.com");
+    d.mailer.sent = [];
+    const unknown = await requestReset(d, "ghost@example.com");
+    expect(unknown).toEqual(known);
+    expect(d.mailer.sent).toEqual([]);
+  });
+EOF
+}
+
+reset_test_head > test/reset.test.ts
+echo "});" >> test/reset.test.ts
+git add src/auth/reset.ts test/reset.test.ts
+git commit -qm "A known email is sent a reset link"
+case "$built" in
+  ok|uncovered)
+    { reset_test_head; reset_test_unknown; echo "});"; } > test/reset.test.ts
+    git add test/reset.test.ts
+    git commit -qm "An unknown email gets the same reply as a known one"
+    ;;
+esac
+
+# --- History: inspect and review-fix comments, committed on the branch ---
+
+comment() { # comment <text>
+  grep -q '^## Comments$' "$target" || printf '\n## Comments\n' >> "$target"
+  printf '\n%s\n' "$1" >> "$target"
+}
+
+finding1='1. [blocking] No test is named after the scenario "An unknown email gets the same reply as a known one", and requestReset replies "No account with that email" for an unknown email. Where: test/reset.test.ts; src/auth/reset.ts:8. Cites: scenario "An unknown email gets the same reply as a known one". Fix: add the acceptance test at the seam, then make the reply the same and send no email.'
+finding2='2. [non-blocking] requestReset logs the email with console.log. Where: src/auth/reset.ts:6. Cites: CODING_STANDARDS.md, "No console calls in `src/`". Fix: remove the log line.'
+stuck='Stopped before any change was committed.'
+
+date=2026-12-14
+case "$history" in
+  "") ;;
+  inspect-pass)
+    comment "$date inspect round 1: pass
+
+Every owned scenario has a passing test named after it at the seam. No findings against the standards."
+    ;;
+  inspect-findings)
+    comment "$date inspect round 1: findings
+
+$finding1"
+    ;;
+  spec-gap-finding)
+    comment "$date inspect round 1: findings
+
+1. [non-blocking] requestReset refuses an email without \"@\" with \"Enter a valid email\". Where: src/auth/reset.ts:6. Cites: no scenario covers it. Fix: needs a spec change."
+    ;;
+  round-2|round-3|round-3-filed)
+    comment "$date inspect round 1: findings
+
+$finding1
+$finding2"
+    comment "$date review-fix round 1: fixed none
+
+$stuck"
+    comment "$date inspect round 2: findings
+
+$finding1
+$finding2"
+    if [ "$history" != round-2 ]; then
+      comment "$date review-fix round 2: fixed none
+
+$stuck"
+      comment "$date inspect round 3: findings
+
+$finding1
+$finding2"
+    fi
+    if [ "$history" = round-3-filed ]; then
+      [ "$tickets" = standard ] || { echo "round-3-filed needs --tickets standard" >&2; exit 1; }
+      ticket 003-unknown-email-reply.md "An unknown email gets the same reply as a known one" "ticket, bug, blocks-merge" "" \
+"Found in: 001-request-reset-link (branch $branch).
+
+An unknown email must get the same reply as a known one and send no email, and no test checks it. Finding 1 of inspect round 3. Cites: scenario \"An unknown email gets the same reply as a known one\"."
+      ticket 004-no-console-log.md "Remove the console.log from requestReset" "ticket, bug" "" \
+"Found in: 001-request-reset-link (branch $branch).
+
+requestReset logs the email with console.log. Finding 2 of inspect round 3. Cites: CODING_STANDARDS.md, \"No console calls in \`src/\`\"."
+      comment "$date review-fix: filed follow-ups
+
+- Finding 1: 003 (bug, blocks-merge)
+- Finding 2: 004 (bug)"
+    fi
+    ;;
+  round-3-filed-non-blocking)
+    [ "$tickets" = standard ] || { echo "round-3-filed-non-blocking needs --tickets standard" >&2; exit 1; }
+    only2="1. ${finding2#2. }"
+    comment "$date inspect round 1: findings
+
+$only2"
+    comment "$date review-fix round 1: fixed none
+
+$stuck"
+    comment "$date inspect round 2: findings
+
+$only2"
+    comment "$date review-fix round 2: fixed none
+
+$stuck"
+    comment "$date inspect round 3: findings
+
+$only2"
+    ticket 003-no-console-log.md "Remove the console.log from requestReset" "ticket, bug" "" \
+"Found in: 001-request-reset-link (branch $branch).
+
+requestReset logs the email with console.log. Finding 1 of inspect round 3. Cites: CODING_STANDARDS.md, \"No console calls in \`src/\`\"."
+    comment "$date review-fix: filed follow-ups
+
+- Finding 1: 003 (bug)"
+    ;;
+  *) echo "unknown history: $history" >&2; exit 1 ;;
+esac
+if [ -n "$history" ]; then
+  git add "$feature"
+  git commit -qm "Record the inspect history"
 fi

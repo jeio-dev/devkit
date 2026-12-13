@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: spec-out-stopped-make-spec-stops-spec-out
+context:
+  scaffold_script: scaffold.sh
