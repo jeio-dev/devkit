@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: inspect-missing-scenario-test-is-a-blocking-finding
+context:
+  scaffold_script: scaffold.sh

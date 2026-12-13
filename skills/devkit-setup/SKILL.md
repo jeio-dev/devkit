@@ -37,7 +37,8 @@ Send one message the user can accept in a word, or correct line by line:
 - **Drafts folder**: add `.devkit/drafts/` to `.gitignore` (creating it if missing), so interview drafts stay out of commits. Say if it's already there.
 - **Permission allowlist**, recommended: add these rules to `.claude/settings.json` so Devkit skills don't stop for prompts mid-run. List them in the message.
   - Always: `Bash(git status:*)`, `Bash(git diff:*)`, `Bash(git log:*)`, `Bash(git switch:*)`, `Bash(git add:*)`, `Bash(git commit:*)`, `Bash(<test command>:*)`, `Bash(<typecheck command>:*)` if there is one, and `Bash(<install command>:*)` if there is one.
-  - GitHub: also `Bash(git push:*)`, `Bash(gh issue:*)`, `Bash(gh pr:*)`, `Bash(gh api:*)`.
+  - Local: also `Bash(git merge:*)`, which close uses to merge a branch.
+  - GitHub: also `Bash(git push:*)`, `Bash(git pull:*)`, `Bash(gh issue:*)`, `Bash(gh pr:*)`, `Bash(gh api:*)`.
 
 Ask nothing else. Labels, folders and file formats are fixed.
 

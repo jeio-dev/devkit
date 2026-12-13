@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: review-fix-no-inspect-record-points-to-inspect
+context:
+  scaffold_script: scaffold.sh

@@ -1,4 +1,4 @@
-<!-- devkit tracker template: local, version 2 -->
+<!-- devkit tracker template: local, version 3 -->
 # Tracker: local files
 
 Every issue is a Markdown file under `.devkit/`, one folder per goal and per feature:
@@ -49,7 +49,7 @@ Body: the issue's text, sections as the filing skill writes them.
 
 | Operation | How |
 |---|---|
-| Create | Goal: `.devkit/<slug>/goal.md`. Feature: `.devkit/<slug>/intent.md`, or `<goal>/NNN-<slug>/intent.md` under a goal. Decision: `<goal>/decisions/NNN-slug.md`. Ticket: `<feature>/tickets/NNN-slug.md`. Idea: `.devkit/ideas/NNN-slug.md`. `NNN` is the highest in that folder plus one. Write `status: open`, its kind in `labels`, and `blocked_by` as needed. |
+| Create | Goal: `.devkit/<slug>/goal.md`. Feature: `.devkit/<slug>/intent.md`, or `<goal>/NNN-<slug>/intent.md` under a goal. Decision: `<goal>/decisions/NNN-slug.md`. Ticket: `<feature>/tickets/NNN-slug.md`. Idea: `.devkit/ideas/NNN-slug.md`. `NNN` is the highest in that folder plus one. Write `status: open`, its kind in `labels`, and `blocked_by` as needed, then the body, ending with a `## Comments` line. |
 | Read | Read the file: `goal.md` or `intent.md` for a goal or feature. The user may give a path, an id or a bare number. |
 | Set parent | Move the file or folder into the parent's folder with the next `NNN`, then update every `blocked_by` that names its old id. |
 | Block | Add the blocker's id to `blocked_by:`. |
@@ -60,8 +60,13 @@ Body: the issue's text, sections as the filing skill writes them.
 | List in progress | `grep -rl --include='*.md' '^status: in-progress$' .devkit/` |
 | Start | Set `status: in-progress`. |
 | Label | Edit `labels:`. |
-| Comment | Append under `## Comments`, starting with the date. |
+| Comment | Append at the end of the file, under `## Comments`, starting with the date. Add the `## Comments` line first if it is missing. |
 | Link PR | Set `pr:` to the branch. Local mode has no pull requests. |
+| Find PR | The branch: the `pr:` of the issue, or the current branch. It is never a draft. |
+| Check out | `git switch <branch>` |
+| Diff | `git diff <default_branch>...<branch>`, with `default_branch` from `.devkit/config.yml`. |
+| Draft, Ready | Nothing to do. An open `blocks-merge` follow-up alone keeps the branch from merging. |
+| Merge | `git switch <default_branch>`, then `git merge --no-ff --no-edit <branch>`. |
 | Close | Set `status: done`. |
 | Drop | Set `status: dropped` and add a comment saying why. |
 | Newly unblocked | After closing an issue: `grep -rl --include='*.md' 'blocked_by:' .devkit/`, keep the files whose `blocked_by` names it (by full id, or bare `NNN` in the same folder), then report each open one with no open blockers left. |
@@ -74,7 +79,7 @@ Body: the issue's text, sections as the filing skill writes them.
 | `intent` | The body of `intent.md`, below its frontmatter |
 | `spec` | `spec.md` in the feature's folder |
 
-Read doc reads that body. Write doc replaces it and keeps the frontmatter.
+The `goal` and `intent` docs run from below the frontmatter up to the `## Comments` line. Read doc reads that part. Write doc replaces only that part, and keeps the frontmatter, the `## Comments` line and everything after it.
 
 ## Next ready
 

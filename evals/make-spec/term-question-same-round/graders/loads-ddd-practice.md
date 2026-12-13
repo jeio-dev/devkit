@@ -1,6 +1,6 @@
 ---
 type: tool_used
 tool: Skill
-input_match: "ddd-practice"
+input_match: '"skill":"[^"]*ddd-practice"'
 min: 1
 ---

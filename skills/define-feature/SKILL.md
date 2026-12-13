@@ -39,7 +39,7 @@ Checkpoint after the read-back is confirmed and after every answered round. Make
 
 - **An `unclear` follow-up ticket**: go to **Re-entry on an `unclear` follow-up** below.
 - **A feature draft exists** in `.devkit/drafts/` for this feature: offer to resume (or resume, if the user already asked). On resume, read only the draft, skip to step 4, and ask the next frontier: its open questions and whatever its decisions unblock. Don't replay the conversation or re-ask anything it settles. If several feature drafts exist and the request doesn't say which, list them and ask.
-- **A feature of a goal**: Read doc the goal, and take this feature's line and the open questions define-goal passed down for it. Those questions join the first round.
+- **A feature of a goal**: define-goal already filed its issue with a stub intent. Read doc the goal, and take this feature's line and the open questions define-goal passed down for it. Those questions join the first round. If Open blockers lists a decision ticket, name it and ask whether to go on without its answer.
 
 ## 2. Read back
 
@@ -84,8 +84,8 @@ Ask for one approval. If the user asks for any edit, make it and show the whole 
 On an explicit yes:
 
 1. Write the glossary and ADR changes.
-2. Create the feature issue, kind `feature`, titled after the feature, under its goal (as parent) if it has one.
-3. Write doc `intent` with the approved intent.md.
+2. Create the feature issue, kind `feature`, titled after the feature, under its goal (as parent) if it has one. A feature define-goal already filed has its issue: skip this.
+3. Write doc `intent` with the approved intent.md, replacing any stub.
 4. If intent.md has Manual steps, Label the issue `manual`.
 5. Delete the draft.
 6. Report the issue and every file written.
@@ -98,4 +98,6 @@ An `unclear` follow-up means nobody can say what correct is for one point of a f
 2. Read back only the unclear point, with `read-back`: what should be true, and why it's unclear now. Loop until an explicit yes.
 3. Interview only that point and what it affects, with `interview-practice` and `ddd-practice`. Don't re-ask what intent.md settles. Checkpoint to the feature's draft as usual.
 4. Show the whole updated intent.md and any glossary or ADR changes for one approval, as in step 5.
-5. On a yes: write the glossary and ADR changes, Write doc `intent`, Close the follow-up saying how it was settled, and delete the draft.
+5. On a yes: write the glossary and ADR changes, Write doc `intent`, and delete the draft.
+6. If the follow-up has `blocks-merge`, first Create a `spec-gap` follow-up under the feature, titled after the point, whose body starts with the same `Found in:` line and says what intent.md now settles; give it `blocks-merge` too, so the PR stays held until the code matches. Then Close the `unclear` follow-up, saying how it was settled and naming any follow-up that replaced it.
+7. If the change reaches Rules, Scope or Done when, point to `/spec-out` (with the new follow-up, if there is one), so the spec and the code catch up. Otherwise say nothing else is needed.

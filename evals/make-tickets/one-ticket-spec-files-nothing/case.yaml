@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: make-tickets-one-ticket-spec-files-nothing
+context:
+  scaffold_script: scaffold.sh

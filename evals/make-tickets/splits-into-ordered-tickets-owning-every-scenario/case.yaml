@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: make-tickets-splits-into-ordered-tickets-owning-every-scenario
+context:
+  scaffold_script: scaffold.sh

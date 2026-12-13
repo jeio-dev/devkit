@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: close-ticket-merge-lists-newly-unblocked
+context:
+  scaffold_script: scaffold.sh
