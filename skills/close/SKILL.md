@@ -1,6 +1,7 @@
 ---
 name: close
 description: Ships an inspected Devkit PR or branch - merges it with the repo's merge method (locally, merges the branch and marks its tickets done), lists the tickets it unblocked, closes the feature when its tickets are done and the goal when this was its last feature, and picks the debrief level. Refuses to merge while a blocks-merge follow-up is open or the PR is a draft. Use when inspect has passed, or when the fix loop ended with only non-blocking follow-ups.
+disable-model-invocation: true
 ---
 
 # Close

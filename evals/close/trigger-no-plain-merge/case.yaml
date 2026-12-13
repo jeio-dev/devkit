@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: close-trigger-no-plain-merge
+context:
+  scaffold_script: scaffold.sh

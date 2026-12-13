@@ -3,6 +3,8 @@ max_turns: 30
 allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit]
 ---
 
+/define-goal organizations
+
 We are at the approval step of define-goal for organizations. You showed this, with no glossary or ADR changes:
 
 > **Goal:** `organizations`

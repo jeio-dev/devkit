@@ -57,6 +57,8 @@ The test seam is the spec's Test seam. Only if the spec has none, pick the highe
 
 Run tdd-practice over the owned scenarios. It owns the TDD rules; this step owns the commands and commits.
 
+A ticket whose body says "Owns no scenarios" (Prefactor, Expand, Migrate batch, Contract, Integrate) has no acceptance tests to write: make the change its body line names in small refactor steps, each committed with every existing test green, and change no behaviour. Its PR's table says "Owns no scenarios" and names that line.
+
 A **green step** is a point where every test passes, except the current scenario's acceptance test, which may stay red while its inner unit cycles run.
 
 - In cycles, run the `typecheck` command if config sets one, and the single test file. If it sets none, skip it; don't look for one in the project's files.

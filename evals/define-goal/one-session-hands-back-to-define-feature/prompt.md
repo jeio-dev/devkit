@@ -3,6 +3,8 @@ max_turns: 20
 allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit]
 ---
 
+/define-goal
+
 We are partway through define-goal. So far:
 
 > **Me:** Let's define a goal: let users change the email address on their account.

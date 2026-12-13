@@ -27,6 +27,7 @@
 #                           unknown-email-bug  an unknown email gets an error reply; only the first scenario has a test
 #                           uncovered          both tests pass; the code also refuses an email without "@", which no scenario covers
 #   --smelly              With --built: the code also logs the email with console.log.
+#   --murky-name          With --built: the reset link's id is named `x`, a possible Mysterious Name that breaks no rule.
 #   --history <preset>    With --built: append inspect and review-fix comments to the target, committed on the branch.
 #                           inspect-pass      inspect round 1: pass
 #                           inspect-findings  round 1: finding 1 (blocking; use with unknown-email-bug and --smelly)
@@ -43,7 +44,7 @@
 set -euo pipefail
 
 small=false glossary=false spec=false tickets="" wip=false git=false gap_length=false gap_cancelled=false
-goal=false manual_steps=false extra=false standards=false built="" smelly=false history=""
+goal=false manual_steps=false extra=false standards=false built="" smelly=false murky=false history=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --small) small=true ;;
@@ -65,6 +66,7 @@ while [ $# -gt 0 ]; do
     --standards) standards=true ;;
     --built) built="$2"; git=true; shift ;;
     --smelly) smelly=true ;;
+    --murky-name) murky=true ;;
     --history) history="$2"; shift ;;
     *) echo "unknown option: $1" >&2; exit 1 ;;
   esac
@@ -86,6 +88,7 @@ if [ -n "$built" ]; then
 fi
 if [ -n "$history" ] && [ -z "$built" ]; then echo "--history needs --built" >&2; exit 1; fi
 if $smelly && [ -z "$built" ]; then echo "--smelly needs --built" >&2; exit 1; fi
+if $murky && [ -z "$built" ]; then echo "--murky-name needs --built" >&2; exit 1; fi
 
 if $goal; then
   feature=.devkit/account-recovery/002-password-reset
@@ -520,6 +523,9 @@ if [ "$built" = uncovered ]; then
 fi
 if $smelly; then
   sed -i '/^export async function/a\  console.log("reset requested for", email);' src/auth/reset.ts
+fi
+if $murky; then
+  sed -i 's/const id = /const x = /; s/reset\/\${id}/reset\/${x}/' src/auth/reset.ts
 fi
 
 reset_test_head() {

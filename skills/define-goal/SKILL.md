@@ -1,6 +1,7 @@
 ---
 name: define-goal
-description: Defines work that won't fit one session as a goal - reads back the request, interviews the user and settles every question that would change the feature list before splitting, then after one approval files the goal doc (goal.md), a decision ticket for each question that needs its own session, and one feature per session of work, blocked by the decisions they depend on. Resumes from a define-feature goal draft, re-runs when a decision ticket is answered, and hands back to define-feature when there is only one session of work. Use when the user wants to define, scope or break down a big goal, or when define-feature hands off.
+description: Defines work that won't fit one session as a goal - reads back the request, interviews the user and settles every question that would change the feature list before splitting, then after one approval files the goal doc (goal.md), a decision ticket for each question that needs its own session, and one feature per session of work, blocked by the decisions they depend on. Resumes from a define-feature goal draft, works one decision ticket per session, re-runs when a decision ticket is answered, and hands back to define-feature when there is only one session of work. Use when the user wants to define, scope or break down a big goal, or when define-feature hands off.
+disable-model-invocation: true
 ---
 
 # Define goal
@@ -45,7 +46,8 @@ Checkpoint after the read-back is confirmed and after every answered round, with
 
 ## 1. Start
 
-- **An existing goal**, or a decision ticket of one, named: go to **Re-run** below.
+- **A decision ticket with no answer** in its comments, named: go to **Decide** below.
+- **An existing goal**, or a decision ticket of one with an answer, named: go to **Re-run** below.
 - **A goal draft exists**: offer to resume, or resume if the user already asked. Read only the draft, skip to step 3, and ask the next frontier. Don't replay it or re-ask what it settles. If several drafts exist, list them and ask.
 - **Otherwise**, a new goal: step 2.
 
@@ -84,19 +86,28 @@ On an explicit yes, in order, so each blocker exists first:
 
 1. Write the glossary and ADR changes.
 2. Create the goal issue, kind `goal`.
-3. Create each decision ticket, kind `goal:decision`, under the goal. Its body is the question, why it needs its own session, what it blocks, and "Comment the answer here, then run `/define-goal`, which records it under Decisions in the goal doc and closes this ticket."
+3. Create each decision ticket, kind `goal:decision`, under the goal. Its body is the question, why it needs its own session, what it blocks, and "Run `/define-goal <this ticket>` to work it, or comment the answer here and run `/define-goal`; either records it under Decisions in the goal doc and closes this ticket."
 4. Create each feature, kind `feature`, under the goal, then Write doc `intent` with a stub: "Not defined yet: run define-feature", its one-line scope, and its Passed down questions. Block each feature on the decisions and features the plan names.
 5. Write doc `goal` with the approved goal.md, now with every id filled in.
 6. Delete the draft.
-7. Report every id, and say each feature goes through `/define-feature`. Decisions are settled in their own sessions; `/define-goal` runs again after each.
+7. Report every id, and say each feature goes through `/define-feature`. Each decision is settled in its own session, with `/define-goal <decision ticket>`.
 
 ## Hand back to define-feature
 
 Write `.devkit/drafts/<feature-slug>.md` in define-feature's draft format, with `Goal: none`, the confirmed read-back, and the goal draft's Decisions, Assumptions and Terms. Its Open questions are the goal draft's, plus Needs its own session and Passed down. Delete the goal draft, tell the user to run `/define-feature`, which resumes from it, and file nothing.
 
+## Decide
+
+One decision per session: the named decision ticket, and no other.
+
+1. Read doc `goal` and Read the ticket: its question, why it needs its own session, and what it blocks.
+2. Settle it the way interview-practice settles any question. A fact the decision waits on (what an API allows, what the code does now, what a vendor charges) is yours: look it up, with a sub-agent in a fresh context when it needs a long read outside the repo, and bring back what it found with its source. A choice is the user's: load `interview-practice` and `ddd-practice`, put it as a numbered question with a recommended answer and what each choice changes, and wait. Never answer it for the user.
+3. If it still can't be settled (the user is waiting on someone), Comment what was found on the ticket, leave it open, and stop.
+4. On an answer, Comment it on the ticket, then go straight into **Re-run** in this session with that answer.
+
 ## Re-run
 
-For a goal that is filed, when a decision ticket has an answer in its comments or the user brings one.
+For a goal that is filed, when a decision ticket has an answer in its comments, the user brings one, or **Decide** just settled one.
 
 1. Read doc `goal`, run Children of the goal, and Read each decision ticket.
 2. For every decision whose answer isn't recorded under Decisions, take the answer from the user or the ticket's comments, and write one line: the answer and a Why. Replace its `Pending:` line with it.
