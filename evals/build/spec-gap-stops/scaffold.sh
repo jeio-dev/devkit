@@ -6,7 +6,7 @@ set -euo pipefail
 cat > .devkit/password-reset/spec.md <<'EOF'
 ## Test seam
 
-The auth service's public functions: sign-up, sign-in and the new reset functions. They are what the existing sign-up and sign-in tests call, and the highest seam the app has.
+The auth service's public functions, such as sign-up and sign-in. They are what the existing sign-up and sign-in tests call, and the highest seam the app has.
 
 ## Scenarios
 
