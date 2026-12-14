@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Debrief
 
-Load `tracker` for every tracker operation. If Devkit isn't set up, it stops and points to `/devkit-setup`. Load `ddd-practice` only when a lesson routes to the glossary: it words the entry.
+Load `tracker` for every tracker operation. If Devkit isn't set up, it stops and points to `/devkit-setup`. Load `ddd-practice` only when a lesson routes to the glossary: it words the entry. Load `writing-practice` before wording a line for the instructions file, `CODING_STANDARDS.md` or `.devkit/tracker.md`, and before goal-level pruning.
 
 Read `.devkit/config.yml` for `instructions`, `test`, `typecheck` (optional) and `default_branch`.
 
@@ -52,7 +52,7 @@ Give each lesson one change, from this table:
 
 **Pruning, goal level.** Read the `instructions` file, and propose removing or moving each line that is stale (it names a file, script or command that is gone: check), duplicated (another line, `CODING_STANDARDS.md` or a check already says it), a no-op (it tells the agent what it would do anyway), or a judgement rule that belongs in `CODING_STANDARDS.md`. Quote the line and give the reason. Leave the `## Devkit` block alone. Without pruning the file grows until it is ignored.
 
-**Wording.** A line proposed for the instructions file, `CODING_STANDARDS.md` or `.devkit/tracker.md` states one rule or fact, as an instruction, in the fewest words that keep it exact. Point to a file rather than copy it. Write nothing a reader would do anyway: a line that changes no behaviour is a no-op, and goal-level pruning removes no-ops.
+**Wording.** Word each line proposed for the instructions file, `CODING_STANDARDS.md` or `.devkit/tracker.md` with writing-practice.
 
 ## 4. Propose and wait
 
