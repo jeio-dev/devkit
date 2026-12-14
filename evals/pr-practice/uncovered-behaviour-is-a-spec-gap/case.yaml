@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: pr-practice-uncovered-behaviour-is-a-spec-gap
+context:
+  scaffold_script: scaffold.sh
