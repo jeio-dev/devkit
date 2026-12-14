@@ -7,7 +7,7 @@ description: Writes a pull request's title and body - the smallest visual that s
 
 Ported from Matt Pocock's `pr` skill (MIT), whose Summary visuals come from Dex Horthy's `show-me` skill (HumanLayer, MIT); see [NOTICE](../../NOTICE).
 
-The calling skill gives you what was built: for a Devkit ticket, its id, its scenarios and the tests that cover them, and any spec gaps. Otherwise read the branch's diff against the default branch. If the branch builds a Devkit ticket (tracker's Work on a branch finds it), read its spec too, and find the spec gaps yourself: behaviour in the diff that no scenario covers.
+The calling skill gives you what was built: for a Devkit ticket, its id, its scenarios and the tests that cover them, and any spec gaps. Otherwise read the branch's diff against the default branch, and check whether it builds a Devkit ticket: if `.devkit/tracker.md` exists, follow its Work on a branch to find the issue that names this branch. That issue is a ticket, or a feature whose spec is one ticket; either counts as a Devkit ticket here, whatever the commit messages say. Then read its spec too, and find the spec gaps yourself: behaviour in the diff that no scenario covers.
 
 Skip preambles and keep prose brief. Use the terms in `GLOSSARY.md` if it exists.
 
