@@ -45,7 +45,7 @@ Give each lesson one change, from this table:
 - If a written rule already covered it and was broken anyway, a new written line won't help: make it a check.
 - **Check what exists first.** Before proposing a check, read the repo's own check commands (the `package.json` or build tool's lint, check and test scripts, any CI workflow, any git hooks). A check that exists but isn't wired up, or is broken, is the finding, not a new one. Build a check with the repo's own tooling.
 - **No guardrail.** If any lesson routes to a check, or at goal level always, see whether anything runs the `test` command on its own (a pre-commit hook or a CI job). If nothing does, propose it as its own item, with the cheapest fix the repo's setup allows: a check nothing runs can be skipped.
-- The instructions file holds pointers and little else. A judgement rule there belongs in `CODING_STANDARDS.md`.
+- The instructions file holds pointers and little else. A judgement rule there belongs in `CODING_STANDARDS.md`. A setup step (run this once after cloning) belongs in the repo's own setup, such as a `prepare` script, so it runs without anyone reading it.
 - **Devkit flaws.** Never edit an installed Devkit skill: plugin updates overwrite it. Draft the issue for the user to file, never filing it: a title, the skill, what happened, the moment, the change wanted. Describe the skill's behaviour, with no code, names or other details from this repo.
 - **Feature level** proposes only lessons that are obvious and clearly repeatable. Any other lesson is recorded and not proposed.
 - **Goal level** also promotes: a lesson that shows up in two features, or came back after an earlier route, is proposed. A lesson seen once stays recorded.
