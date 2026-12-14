@@ -5,7 +5,7 @@ description: Builds one ticket of a Devkit feature test-first - takes the named 
 
 # Build
 
-Load `tracker` for every tracker operation, and `tdd-practice` for the coding. If Devkit isn't set up, tracker stops and points to `/devkit-setup`.
+Load `tracker` for every tracker operation, `tdd-practice` for the coding, and `pr-practice` for the PR's title and body. If Devkit isn't set up, tracker stops and points to `/devkit-setup`.
 
 Read `.devkit/config.yml` for `test`, `typecheck` (optional), `default_branch`, the tracker, and `github.repo` and `github.merge_method`.
 
@@ -77,12 +77,11 @@ Make a table of every owned scenario and the test file and title that covers it.
 
 **GitHub.** Push the branch and open a ready PR, not a draft (draft is review-fix's for `blocks-merge`), against `default_branch`:
 
-- Title it after the ticket. With `squash` merges, the title and body become the commit, so make them stand alone.
-- Body: the scenario table, then Link PR (`Closes #<n>` for the ticket, or for the feature when it's a whole-spec feature), then a "Spec gaps" section if any.
+- Write its title and body with pr-practice, giving it the ticket, the scenario table and any spec gaps. The body ends with Link PR (`Closes #<n>` for the ticket, or for the feature when it's a whole-spec feature).
 - Report the PR link.
 
 **Local.** Don't push and don't open a PR: Start already recorded the branch in `pr:`. Report the branch, the scenario table and any spec gaps.
 
-**Built on a `Found in:` branch.** On GitHub, push to the existing PR and open no new one; leave it in draft, since close asks to make it ready. Locally, report the branch.
+**Built on a `Found in:` branch.** On GitHub, push to the existing PR and open no new one, and update its body with pr-practice; leave it in draft, since close asks to make it ready. Locally, report the branch.
 
 Either way, end by pointing the user to `/inspect` next.
